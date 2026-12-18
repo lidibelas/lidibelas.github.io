@@ -84,7 +84,7 @@ try:
         page.route("**/data/site.json",lambda r:r.fulfill(json=data))
         open_site(page,"en")
         assert page.locator("#about-paragraphs p").count()==5
-        assert page.locator("#projects-container h3").inner_text().startswith("Projeto atualizado")
+        assert page.locator("#projects-container h3").first.inner_text().startswith("Projeto atualizado")
         assert page.locator("#records-container figure").count()==8
         assert page.locator("#security-regression-marker").count()==0
         assert page.locator("#record-0 .record-desc").inner_text().startswith("<script")
