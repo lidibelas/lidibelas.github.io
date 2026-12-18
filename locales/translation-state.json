@@ -68,22 +68,6 @@
       "source": "Sobre mim",
       "translation": "About me"
     },
-    "about.p1": {
-      "source": "Sou graduanda em Ciências Sociais — Antropologia pela Faculdade de Filosofia e Ciências Humanas (FFCH) da Universidade Federal da Bahia (UFBA). Meu interesse pelas Humanidades, porém, começou antes da universidade. Cresci em uma família de professores da área e, principalmente a partir do ensino médio, fui percebendo que era nesse campo que queria construir minha trajetória.",
-      "translation": "I am an undergraduate student in Social Sciences — Anthropology at the Faculty of Philosophy and Human Sciences (FFCH) of the Federal University of Bahia (UFBA). My interest in the Humanities, however, began before university. I grew up in a family of teachers in the area and, especially from high school, I realized that it was in this field that I wanted to build my trajectory."
-    },
-    "about.p2": {
-      "source": "Uma experiência especialmente importante nesse percurso foi minha passagem pelo Instituto Federal de Educação, Ciência e Tecnologia da Bahia (IFBA), campus Simões Filho, onde cursei o ensino médio integrado ao curso técnico em Metalurgia. Concluí o ensino médio, mas não o curso técnico, em razão das interrupções provocadas pela pandemia de Covid-19. Ainda assim, considero o período no IFBA uma parte fundamental da minha formação, tanto pelas experiências quanto pelas pessoas e relações que construí ali.",
-      "translation": "An especially important experience in this path was my time at the Federal Institute of Education, Science and Technology of Bahia (IFBA), Simões Filho campus, where I attended high school integrated with the technical course in Metallurgy. I completed high school, but not the technical course, due to the interruptions caused by the Covid-19 pandemic. Still, I consider the period at IFBA a fundamental part of my training, both for the experiences and for the people and relationships I have"
-    },
-    "about.p3": {
-      "source": "Meu interesse atual por jogos e culturas digitais também nasce de uma experiência pessoal. Jogo League of Legends desde 2020, e minha experiência como mulher em um ambiente de jogo competitivo foi marcada por diferentes situações de hostilidade e pela percepção recorrente de que aquele espaço nem sempre me reconhecia como alguém que deveria estar ali. Essas experiências ajudaram a transformar uma vivência cotidiana em uma questão de pesquisa.",
-      "translation": "My current interest in games and digital cultures is also born from a personal experience. League of Legends game since 2020, and my experience as a woman in a competitive gaming environment was marked by different situations of hostility and the recurring perception that that space did not always recognize me as someone who should be there. These experiences helped transform an everyday experience into a research question."
-    },
-    "about.p4": {
-      "source": "É a partir dessas experiências que venho construindo questões sobre gênero, tecnologia, sociabilidade, pertencimento e conflito em ambientes digitais, especialmente em jogos e comunidades de jogadores.",
-      "translation": "It is from these experiences that I have been building questions about gender, technology, sociability, belonging and conflict in digital environments, especially in games and player communities."
-    },
     "about.affiliationLabel": {
       "source": "Vínculo institucional",
       "translation": "Institutional Affiliation"
@@ -100,22 +84,6 @@
       "source": "Trajetória",
       "translation": "Trajectory"
     },
-    "trajectory.pibic2025.title": {
-      "source": "PIBIC — Desinformação em saúde, sociologia digital e polarização política no Brasil",
-      "translation": "PIBIC — Disinformation in health, digital sociology and political polarization in Brazil"
-    },
-    "trajectory.pibic2025.desc": {
-      "source": "Projeto de iniciação científica desenvolvido no contexto do LABHDUFBA.",
-      "translation": "Scientific initiation project developed in the context of LABHDUFBA."
-    },
-    "trajectory.pibic2026.title": {
-      "source": "PIBIC — Recuperação semântica e organização de corpus multimodal para arquitetura aplicada às Ciências Sociais",
-      "translation": "PIBIC — Semantic recovery and organization of multimodal corpus for architecture applied to the Social Sciences"
-    },
-    "trajectory.pibic2026.desc": {
-      "source": "Projeto de iniciação científica desenvolvido no contexto do LABHDUFBA.",
-      "translation": "Scientific initiation project developed in the context of LABHDUFBA."
-    },
     "records.label": {
       "source": "Em espaços acadêmicos",
       "translation": "In academic spaces"
@@ -123,14 +91,6 @@
     "projects.label": {
       "source": "Projetos",
       "translation": "Projects"
-    },
-    "projects.desinformacao-saude.title": {
-      "source": "Ecossistemas multiplataformas e ataques a integridade da informação em saúde: os movimentos antivacina no Brasil",
-      "translation": "Multi-platform ecosystems and attacks on the integrity of health information: the anti-vaccine movements in Brazil"
-    },
-    "projects.desinformacao-saude.desc": {
-      "source": "Projeto de iniciação científica sobre desinformação em saúde, sociologia digital e polarização política, desenvolvido no LABHDUFBA, em parceria com o Instituto de Saúde Coletiva",
-      "translation": "Scientific initiation project on health disinformation, digital sociology and political polarization, developed at LABHDUFBA, in partnership with the Institute of Collective Health"
     },
     "publications.label": {
       "source": "Produção acadêmica",
@@ -168,6 +128,22 @@
       "source": "Aprender, pesquisar e compartilhar",
       "translation": "Learn, search and share"
     },
+    "about.p1": {
+      "source": "Sou graduanda em Ciências Sociais — Antropologia pela Faculdade de Filosofia e Ciências Humanas (FFCH) da Universidade Federal da Bahia (UFBA). Meu interesse pelas Humanidades, porém, começou antes da universidade. Cresci em uma família de professores da área e, principalmente a partir do ensino médio, fui percebendo que era nesse campo que queria construir minha trajetória.",
+      "translation": "I am an undergraduate student in Social Sciences — Anthropology at the Faculty of Philosophy and Human Sciences (FFCH) of the Federal University of Bahia (UFBA). My interest in the Humanities, however, began before university. I grew up in a family of teachers in the area and, especially from high school, I realized that it was in this field that I wanted to build my trajectory."
+    },
+    "about.p2": {
+      "source": "Uma experiência especialmente importante nesse percurso foi minha passagem pelo Instituto Federal de Educação, Ciência e Tecnologia da Bahia (IFBA), campus Simões Filho, onde cursei o ensino médio integrado ao curso técnico em Metalurgia. Concluí o ensino médio, mas não o curso técnico, em razão das interrupções provocadas pela pandemia de Covid-19. Ainda assim, considero o período no IFBA uma parte fundamental da minha formação, tanto pelas experiências quanto pelas pessoas e relações que construí ali.",
+      "translation": "An especially important experience in this path was my time at the Federal Institute of Education, Science and Technology of Bahia (IFBA), Simões Filho campus, where I attended high school integrated with the technical course in Metallurgy. I completed high school, but not the technical course, due to the interruptions caused by the Covid-19 pandemic. Still, I consider the period at IFBA a fundamental part of my training, both for the experiences and for the people and relationships I have"
+    },
+    "about.p3": {
+      "source": "Meu interesse atual por jogos e culturas digitais também nasce de uma experiência pessoal. Jogo League of Legends desde 2020, e minha experiência como mulher em um ambiente de jogo competitivo foi marcada por diferentes situações de hostilidade e pela percepção recorrente de que aquele espaço nem sempre me reconhecia como alguém que deveria estar ali. Essas experiências ajudaram a transformar uma vivência cotidiana em uma questão de pesquisa.",
+      "translation": "My current interest in games and digital cultures is also born from a personal experience. League of Legends game since 2020, and my experience as a woman in a competitive gaming environment was marked by different situations of hostility and the recurring perception that that space did not always recognize me as someone who should be there. These experiences helped transform an everyday experience into a research question."
+    },
+    "about.p4": {
+      "source": "É a partir dessas experiências que venho construindo questões sobre gênero, tecnologia, sociabilidade, pertencimento e conflito em ambientes digitais, especialmente em jogos e comunidades de jogadores.",
+      "translation": "It is from these experiences that I have been building questions about gender, technology, sociability, belonging and conflict in digital environments, especially in games and player communities."
+    },
     "research.keywords.0": {
       "source": "Misoginia online",
       "translation": "Online Misogyny"
@@ -191,6 +167,30 @@
     "research.keywords.5": {
       "source": "Sociabilidade online",
       "translation": "Online sociability"
+    },
+    "trajectory.pibic2025.title": {
+      "source": "PIBIC — Desinformação em saúde, sociologia digital e polarização política no Brasil",
+      "translation": "PIBIC — Disinformation in health, digital sociology and political polarization in Brazil"
+    },
+    "trajectory.pibic2025.desc": {
+      "source": "Projeto de iniciação científica desenvolvido no contexto do LABHDUFBA.",
+      "translation": "Scientific initiation project developed in the context of LABHDUFBA."
+    },
+    "trajectory.pibic2026.title": {
+      "source": "PIBIC — Recuperação semântica e organização de corpus multimodal para arquitetura aplicada às Ciências Sociais",
+      "translation": "PIBIC — Semantic recovery and organization of multimodal corpus for architecture applied to the Social Sciences"
+    },
+    "trajectory.pibic2026.desc": {
+      "source": "Projeto de iniciação científica desenvolvido no contexto do LABHDUFBA.",
+      "translation": "Scientific initiation project developed in the context of LABHDUFBA."
+    },
+    "projects.desinformacao-saude.title": {
+      "source": "Ecossistemas multiplataformas e ataques a integridade da informação em saúde: os movimentos antivacina no Brasil",
+      "translation": "Multi-platform ecosystems and attacks on the integrity of health information: the anti-vaccine movements in Brazil"
+    },
+    "projects.desinformacao-saude.desc": {
+      "source": "Projeto de iniciação científica sobre desinformação em saúde, sociologia digital e polarização política, desenvolvido no LABHDUFBA, em parceria com o Instituto de Saúde Coletiva",
+      "translation": "Scientific initiation project on health disinformation, digital sociology and political polarization, developed at LABHDUFBA, in partnership with the Institute of Collective Health"
     },
     "projects.desinformacao-saude.tags.0": {
       "source": "PIBIC",
@@ -374,22 +374,6 @@
       "source": "Sobre mim",
       "translation": "Sobre mí"
     },
-    "about.p1": {
-      "source": "Sou graduanda em Ciências Sociais — Antropologia pela Faculdade de Filosofia e Ciências Humanas (FFCH) da Universidade Federal da Bahia (UFBA). Meu interesse pelas Humanidades, porém, começou antes da universidade. Cresci em uma família de professores da área e, principalmente a partir do ensino médio, fui percebendo que era nesse campo que queria construir minha trajetória.",
-      "translation": "Soy estudiante de pregrado en Ciencias Sociales — Antropología en la Facultad de Filosofía y Ciencias Humanas (FFCH) de la Universidad Federal de Bahía (UFBA). Mi interés por las Humanidades, sin embargo, comenzó antes de la universidad. Crecí en una familia de profesores de la zona y, sobre todo desde el instituto, me di cuenta de que era en este campo donde quería construir mi trayectoria."
-    },
-    "about.p2": {
-      "source": "Uma experiência especialmente importante nesse percurso foi minha passagem pelo Instituto Federal de Educação, Ciência e Tecnologia da Bahia (IFBA), campus Simões Filho, onde cursei o ensino médio integrado ao curso técnico em Metalurgia. Concluí o ensino médio, mas não o curso técnico, em razão das interrupções provocadas pela pandemia de Covid-19. Ainda assim, considero o período no IFBA uma parte fundamental da minha formação, tanto pelas experiências quanto pelas pessoas e relações que construí ali.",
-      "translation": "Una experiencia especialmente importante en este camino fue mi paso por el Instituto Federal de Educación, Ciencia y Tecnología de Bahía (IFBA), campus Simões Filho, donde asistí a la escuela secundaria integrada con el curso técnico en Metalurgia. Completé el bachillerato, pero no el curso técnico, debido a las interrupciones causadas por la pandemia de Covid-19. Aún así, considero el periodo en IFBA una parte fundamental de mi formación, tanto por las experiencias como por las personas y relaciones que tengo"
-    },
-    "about.p3": {
-      "source": "Meu interesse atual por jogos e culturas digitais também nasce de uma experiência pessoal. Jogo League of Legends desde 2020, e minha experiência como mulher em um ambiente de jogo competitivo foi marcada por diferentes situações de hostilidade e pela percepção recorrente de que aquele espaço nem sempre me reconhecia como alguém que deveria estar ali. Essas experiências ajudaram a transformar uma vivência cotidiana em uma questão de pesquisa.",
-      "translation": "Mi interés actual por los juegos y las culturas digitales también nace de una experiencia personal. League of Legends desde 2020, y mi experiencia como mujer en un entorno de juego competitivo estuvo marcada por diferentes situaciones de hostilidad y la percepción recurrente de que ese espacio no siempre me reconocía como alguien que debería estar allí. Estas experiencias ayudaron a transformar una experiencia cotidiana en una pregunta de investigación."
-    },
-    "about.p4": {
-      "source": "É a partir dessas experiências que venho construindo questões sobre gênero, tecnologia, sociabilidade, pertencimento e conflito em ambientes digitais, especialmente em jogos e comunidades de jogadores.",
-      "translation": "Es a partir de estas experiencias que he estado construyendo preguntas sobre género, tecnología, sociabilidad, pertenencia y conflicto en entornos digitales, especialmente en juegos y comunidades de jugadores."
-    },
     "about.affiliationLabel": {
       "source": "Vínculo institucional",
       "translation": "Vínculo institucional"
@@ -406,22 +390,6 @@
       "source": "Trajetória",
       "translation": "Trayectoria"
     },
-    "trajectory.pibic2025.title": {
-      "source": "PIBIC — Desinformação em saúde, sociologia digital e polarização política no Brasil",
-      "translation": "PIBIC — Desinformación en salud, sociología digital y polarización política en Brasil"
-    },
-    "trajectory.pibic2025.desc": {
-      "source": "Projeto de iniciação científica desenvolvido no contexto do LABHDUFBA.",
-      "translation": "Proyecto de iniciación científica desarrollado en el contexto de LABHDUFBA."
-    },
-    "trajectory.pibic2026.title": {
-      "source": "PIBIC — Recuperação semântica e organização de corpus multimodal para arquitetura aplicada às Ciências Sociais",
-      "translation": "PIBIC — Recuperación semántica y organización de corpus multimodal para la arquitectura aplicada a las Ciencias Sociales"
-    },
-    "trajectory.pibic2026.desc": {
-      "source": "Projeto de iniciação científica desenvolvido no contexto do LABHDUFBA.",
-      "translation": "Proyecto de iniciación científica desarrollado en el contexto de LABHDUFBA."
-    },
     "records.label": {
       "source": "Em espaços acadêmicos",
       "translation": "En espacios académicos"
@@ -429,14 +397,6 @@
     "projects.label": {
       "source": "Projetos",
       "translation": "Proyectos"
-    },
-    "projects.desinformacao-saude.title": {
-      "source": "Ecossistemas multiplataformas e ataques a integridade da informação em saúde: os movimentos antivacina no Brasil",
-      "translation": "Ecosistemas multiplataforma y ataques a la integridad de la información sanitaria: los movimientos antivacunas en Brasil"
-    },
-    "projects.desinformacao-saude.desc": {
-      "source": "Projeto de iniciação científica sobre desinformação em saúde, sociologia digital e polarização política, desenvolvido no LABHDUFBA, em parceria com o Instituto de Saúde Coletiva",
-      "translation": "Proyecto de iniciación científica sobre desinformación en salud, sociología digital y polarización política, desarrollado en LABHDUFBA, en alianza con el Instituto de Salud Colectiva"
     },
     "publications.label": {
       "source": "Produção acadêmica",
@@ -474,6 +434,22 @@
       "source": "Aprender, pesquisar e compartilhar",
       "translation": "Aprende, busca y comparte"
     },
+    "about.p1": {
+      "source": "Sou graduanda em Ciências Sociais — Antropologia pela Faculdade de Filosofia e Ciências Humanas (FFCH) da Universidade Federal da Bahia (UFBA). Meu interesse pelas Humanidades, porém, começou antes da universidade. Cresci em uma família de professores da área e, principalmente a partir do ensino médio, fui percebendo que era nesse campo que queria construir minha trajetória.",
+      "translation": "Soy estudiante de pregrado en Ciencias Sociales — Antropología en la Facultad de Filosofía y Ciencias Humanas (FFCH) de la Universidad Federal de Bahía (UFBA). Mi interés por las Humanidades, sin embargo, comenzó antes de la universidad. Crecí en una familia de profesores de la zona y, sobre todo desde el instituto, me di cuenta de que era en este campo donde quería construir mi trayectoria."
+    },
+    "about.p2": {
+      "source": "Uma experiência especialmente importante nesse percurso foi minha passagem pelo Instituto Federal de Educação, Ciência e Tecnologia da Bahia (IFBA), campus Simões Filho, onde cursei o ensino médio integrado ao curso técnico em Metalurgia. Concluí o ensino médio, mas não o curso técnico, em razão das interrupções provocadas pela pandemia de Covid-19. Ainda assim, considero o período no IFBA uma parte fundamental da minha formação, tanto pelas experiências quanto pelas pessoas e relações que construí ali.",
+      "translation": "Una experiencia especialmente importante en este camino fue mi paso por el Instituto Federal de Educación, Ciencia y Tecnología de Bahía (IFBA), campus Simões Filho, donde asistí a la escuela secundaria integrada con el curso técnico en Metalurgia. Completé el bachillerato, pero no el curso técnico, debido a las interrupciones causadas por la pandemia de Covid-19. Aún así, considero el periodo en IFBA una parte fundamental de mi formación, tanto por las experiencias como por las personas y relaciones que tengo"
+    },
+    "about.p3": {
+      "source": "Meu interesse atual por jogos e culturas digitais também nasce de uma experiência pessoal. Jogo League of Legends desde 2020, e minha experiência como mulher em um ambiente de jogo competitivo foi marcada por diferentes situações de hostilidade e pela percepção recorrente de que aquele espaço nem sempre me reconhecia como alguém que deveria estar ali. Essas experiências ajudaram a transformar uma vivência cotidiana em uma questão de pesquisa.",
+      "translation": "Mi interés actual por los juegos y las culturas digitales también nace de una experiencia personal. League of Legends desde 2020, y mi experiencia como mujer en un entorno de juego competitivo estuvo marcada por diferentes situaciones de hostilidad y la percepción recurrente de que ese espacio no siempre me reconocía como alguien que debería estar allí. Estas experiencias ayudaron a transformar una experiencia cotidiana en una pregunta de investigación."
+    },
+    "about.p4": {
+      "source": "É a partir dessas experiências que venho construindo questões sobre gênero, tecnologia, sociabilidade, pertencimento e conflito em ambientes digitais, especialmente em jogos e comunidades de jogadores.",
+      "translation": "Es a partir de estas experiencias que he estado construyendo preguntas sobre género, tecnología, sociabilidad, pertenencia y conflicto en entornos digitales, especialmente en juegos y comunidades de jugadores."
+    },
     "research.keywords.0": {
       "source": "Misoginia online",
       "translation": "Misoginia online"
@@ -497,6 +473,30 @@
     "research.keywords.5": {
       "source": "Sociabilidade online",
       "translation": "Sociabilidad online"
+    },
+    "trajectory.pibic2025.title": {
+      "source": "PIBIC — Desinformação em saúde, sociologia digital e polarização política no Brasil",
+      "translation": "PIBIC — Desinformación en salud, sociología digital y polarización política en Brasil"
+    },
+    "trajectory.pibic2025.desc": {
+      "source": "Projeto de iniciação científica desenvolvido no contexto do LABHDUFBA.",
+      "translation": "Proyecto de iniciación científica desarrollado en el contexto de LABHDUFBA."
+    },
+    "trajectory.pibic2026.title": {
+      "source": "PIBIC — Recuperação semântica e organização de corpus multimodal para arquitetura aplicada às Ciências Sociais",
+      "translation": "PIBIC — Recuperación semántica y organización de corpus multimodal para la arquitectura aplicada a las Ciencias Sociales"
+    },
+    "trajectory.pibic2026.desc": {
+      "source": "Projeto de iniciação científica desenvolvido no contexto do LABHDUFBA.",
+      "translation": "Proyecto de iniciación científica desarrollado en el contexto de LABHDUFBA."
+    },
+    "projects.desinformacao-saude.title": {
+      "source": "Ecossistemas multiplataformas e ataques a integridade da informação em saúde: os movimentos antivacina no Brasil",
+      "translation": "Ecosistemas multiplataforma y ataques a la integridad de la información sanitaria: los movimientos antivacunas en Brasil"
+    },
+    "projects.desinformacao-saude.desc": {
+      "source": "Projeto de iniciação científica sobre desinformação em saúde, sociologia digital e polarização política, desenvolvido no LABHDUFBA, em parceria com o Instituto de Saúde Coletiva",
+      "translation": "Proyecto de iniciación científica sobre desinformación en salud, sociología digital y polarización política, desarrollado en LABHDUFBA, en alianza con el Instituto de Salud Colectiva"
     },
     "projects.desinformacao-saude.tags.0": {
       "source": "PIBIC",
