@@ -21,7 +21,7 @@
 ## 3. Imagens e privacidade
 
 - Não faça upload de originais ao GitHub, nem em branch de teste: o repositório é público e o histórico pode expor informações.
-- Use o editor local ou `scripts/prepare_images.py` antes do envio; preserve orientação, cores e proporções.
+- Use o editor pessoal offline (guardado fora do repositório) ou `scripts/prepare_images.py` antes do envio; preserve orientação, cores e proporções.
 - Limites (maior lado / tamanho): profile 1000px/350KB; about 1200px/400KB; records 1600px/500KB; institutions 512px/180KB.
 - JPEG/PNG/WebP estáticos, sem EXIF/GPS/XMP/comentários ou dados personalizados. Manter transparência dos logos.
 - Não apague conteúdo nem reescreva o histórico sem autorização expressa. Separe remoção de metadados atuais de limpeza de histórico.
@@ -39,7 +39,7 @@
 - Mantenha Content Security Policy estrita, scripts e imagens de origem local e o uso de APIs do DOM (`textContent`, `createElement`), nunca `innerHTML` para dados não confiáveis.
 - Valide esquemas de URL, arquivo, idioma, entradas e estrutura. Não use `eval`, código dinâmico ou strings interpoladas em comandos shell.
 - Não adicione scripts remotos, pacotes, serviços, credenciais nem permissões extras sem motivo. Ações externas devem ser fixadas por SHA verificado.
-- O editor é local: jamais guardar tokens do GitHub, exigir logins extras ou enviar fotos originais para APIs.
+- O editor pessoal deve permanecer fora do repositório e do site público. É um arquivo local, sem acesso à rede para processamento, sem tokens e sem login. Jamais publique páginas de administração ou envie fotos originais para APIs.
 - Workflows de PR devem ser somente leitura, sem secrets e sem publicar; automações com escrita restrita à main e a arquivos específicos.
 - Se uma proteção causar um problema, corrija o problema mantendo a proteção. Não faça rollback para versões sabidamente inseguras.
 
