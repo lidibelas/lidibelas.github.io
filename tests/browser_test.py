@@ -42,7 +42,17 @@ try:
             page.on("pageerror",lambda e:errors.append(str(e)))
             for lang in ["pt","en","es"]:
                 open_site(page,lang)
-                assert page.locator("#nav-menu a").count()==7
+                assert page.locator("#nav-menu a").count()==8
+                assert page.locator("#extension").is_visible()
+                assert page.locator("#extension-container .extension-card").count()==len(site["content"]["extension"])
+                assert page.locator("#extension .extension-initiative").count()==1
+                assert page.locator("#extension .extension-logo-link").get_attribute("href")=="https://www.instagram.com/cacisoufba/"
+                assert page.locator("#extension .extension-logo-link").get_attribute("rel")=="noopener noreferrer"
+                page.locator("#extension .extension-logo").scroll_into_view_if_needed()
+                page.wait_for_function("document.querySelector('#extension .extension-logo').naturalWidth > 0")
+                expected={"pt":"Extensão e representação estudantil","en":"University outreach and student representation","es":"Extensión universitaria y representación estudiantil"}[lang]
+                assert page.locator("#extension h2").inner_text()==expected
+                assert page.locator("#about-affiliation img[src$='caciso.png']").count()==0
                 assert page.locator("#about-paragraphs p").count()==len(site["about"]["paragraphs"])
                 assert page.locator("#records-container figure").count()==len(site["records"])
                 assert "script-src 'self'" in page.locator('meta[http-equiv="Content-Security-Policy"]').get_attribute("content")
@@ -61,6 +71,10 @@ try:
         data["content"]["projects"][0]["title"]="Projeto atualizado: "+"TextoLongo"*100
         for i in range(6):
             item=copy.deepcopy(data["records"][i%2]); item["id"]=f"novo-{i}";data["records"].append(item)
+        data["content"]["extension"][0]["initiatives"][0]["title"]="Nova iniciativa: "+ "TextoLongo"*110
+        extra=copy.deepcopy(data["content"]["extension"][0]); extra["id"]="novo-coletivo"; extra["title"]="Novo coletivo"
+        extra["url"]="javascript:alert(1)"; extra["logo"]="https://external.invalid/foto.png"
+        data["content"]["extension"].append(extra)
         data["records"][0]["caption"]='<script id="security-regression-marker">malicioso</script>'
         page.route("**/data/site.json",lambda r:r.fulfill(json=data))
         open_site(page,"en")
@@ -69,8 +83,20 @@ try:
         assert page.locator("#records-container figure").count()==8
         assert page.locator("#security-regression-marker").count()==0
         assert page.locator("#record-0 .record-desc").inner_text().startswith("<script")
+        assert page.locator("#extension .extension-card").count()==2
+        assert page.locator("#extension .extension-initiative h4").first.inner_text().startswith("Nova iniciativa")
+        assert page.locator("#extension .extension-card").nth(1).locator("a, img").count()==0
         dimensions(page,".record-image-wrap");no_overflow(page)
         print("OK: parágrafo novo, textos longos, oito registros, fallback de tradução e conteúdo não confiável")
+        page.close()
+        # Se não houver atuação, esconda seção e link do menu.
+        page=chromium.new_page(viewport={"width":320,"height":800},reduced_motion="reduce")
+        data=copy.deepcopy(site); data["content"]["extension"]=[]
+        page.route("**/data/site.json",lambda r:r.fulfill(json=data))
+        open_site(page,"pt")
+        assert not page.locator("#extension").is_visible()
+        assert page.locator("#nav-menu a[href='#extension']").count()==0
+        no_overflow(page)
         page.close()
         # Não disponibilizar o editor no site público.
         page=chromium.new_page()
