@@ -21,7 +21,10 @@ def open_site(page,lang):
     page.locator(f"html[lang={'pt-BR' if lang=='pt' else lang}]").wait_for(state="attached")
     page.locator(".record-img").first.wait_for(state="attached", timeout=10000)
     page.locator(".record-img").first.scroll_into_view_if_needed(timeout=10000)
-    assert page.locator(".record-img").first.bounding_box()["height"] > 0
+    box = page.locator(".record-img").first.bounding_box()
+    if not box or box["height"] <= 0:
+        print(page.evaluate("""() => {let el = document.querySelector('.record-img'); const result=[]; while(el){const r=el.getBoundingClientRect(),s=getComputedStyle(el);result.push([el.tagName,el.className,r.width,r.height,s.display,s.gridTemplateColumns,s.gridColumn,s.width,s.height,s.aspectRatio]);el=el.parentElement;}return result}"""),flush=True)
+        raise AssertionError("A imagem não reservou altura")
 def no_overflow(page):
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), "Transbordamento horizontal"
 def dimensions(page,selector):
