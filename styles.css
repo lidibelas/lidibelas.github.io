@@ -555,50 +555,36 @@ body {
 .records-container { }
 .records-grid {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px;
   align-items: start;
 }
 .record-card {
+  min-width: 0;
   margin: 0;
 }
-.record-featured {
-  grid-column: 1 / 8;
-}
-.record-card:not(.record-featured) {
-  grid-column: 9 / 13;
-}
-/* When there's only 1 record, make it full width */
-.records-grid:has(> .record-card:only-child) .record-card {
-  grid-column: 1 / 9;
-}
-/* When there are 2 records, second is smaller */
-.records-grid > .record-card:nth-child(2):not(.record-featured) {
-  grid-column: 9 / 13;
-  margin-top: 48px;
-}
-/* 3rd+ records alternate */
-.records-grid > .record-card:nth-child(3) {
-  grid-column: 1 / 6;
-  margin-top: 32px;
-}
-.records-grid > .record-card:nth-child(4) {
-  grid-column: 7 / 13;
-  margin-top: 32px;
-}
 .record-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--paper-warm);
   overflow: hidden;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
 .record-image-wrap a {
+  position: absolute;
+  inset: 0;
   display: block;
   text-decoration: none;
 }
 .record-img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
   transition: transform 0.4s ease;
 }
 .record-card:hover .record-img {
@@ -631,15 +617,8 @@ body {
 
 @media (max-width: 768px) {
   .records-grid {
-    display: flex;
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
     gap: 28px;
-  }
-  .record-featured,
-  .record-card:not(.record-featured),
-  .records-grid > .record-card:nth-child(n) {
-    grid-column: auto;
-    margin-top: 0;
   }
   :root {
     --gutter: 20px;
@@ -702,4 +681,28 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+/* Layout resistente a textos longos, novas seções e imagens de qualquer origem. */
+.shell, .hero-content, .about-text, .aff-text, .timeline-body,
+.project-card > div, .method-group, .record-card, .contact-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.site-nav { min-width: 0; flex: 1 1 auto; }
+.hero-photo-img { height: auto; }
+.about-photo { display: flex; align-items: flex-start; }
+.about-photo[hidden] { display: none; }
+.about-photo img {
+  display: block; width: min(100%, 240px); max-width: 240px;
+  aspect-ratio: 4 / 3; height: auto; object-fit: contain;
+  background: var(--paper-warm);
+}
+.aff-logo-slot { width: 56px; }
+.aff-logo { display: block; width: 56px; height: 56px; object-fit: contain; }
+.timeline-item, .project-card { grid-template-columns: 140px minmax(0, 1fr); }
+.methods-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 768px) {
+  .records-grid, .methods-layout, .timeline-item, .project-card { grid-template-columns: minmax(0, 1fr); }
+  .site-nav { flex: initial; }
+  .record-card { width: 100%; }
 }

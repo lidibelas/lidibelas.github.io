@@ -1,40 +1,23 @@
-# ============================================
-# Workflow: Traduzir locales automaticamente
-# ============================================
-#
-# O que este workflow FAZ:
-# - Quando locales/pt.json é alterado (push na main)
-# - Roda scripts/translate_locales.py
-# - O script traduz PT -> EN e PT -> ES via MyMemory (gratuito, sem API key)
-# - Faz commit dos en.json e es.json atualizados
-# - O GitHub Pages publica automaticamente
-#
-# Importante:
-# - Traducoes manuais em en.json/es.json sao PRESERVADAS
-#   (o script so traduz chaves novas ou vazias)
-# - Para forcar re-traducao de tudo: rode manualmente com "force"
-#   (Actions > "Translate Locales" > Run workflow > digite: force)
-# ============================================
-
 name: Translate Locales
-
 on:
   push:
     branches: [main]
     paths:
-      - 'locales/pt.json'
+      - 'data/site.json'
+      - 'locales/en.json'
+      - 'locales/es.json'
+      - 'scripts/translate_locales.py'
   workflow_dispatch:
     inputs:
       force:
-        description: 'Sobrescrever traducoes manuais existentes? (digite: force)'
+        description: 'Retraduzir inclusive traduções manuais? Digite force (opcional)'
         required: false
         default: ''
+  schedule:
+    - cron: '35 4 * * 1' # nova tentativa semanal para traduções pendentes
 
-# Mantém as permissões mínimas por padrão; só este job precisa gravar
-# as traduções. O token não fica armazenado na configuração do checkout.
 permissions:
   contents: read
-
 concurrency:
   group: translate-locales-main
   cancel-in-progress: false
@@ -43,69 +26,58 @@ jobs:
   translate:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: write
+    outputs:
+      changed: ${{ steps.changes.outputs.changed }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (SHA verificado)
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-
-      - name: Set up Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+          ref: main
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
-
-      - name: Translate PT to EN/ES
-        # O input chega como dado, nunca é interpolado no código do shell.
+      - name: Traduzir apenas textos novos ou alterados
         env:
           TRANSLATE_FORCE: ${{ github.event.inputs.force }}
         run: |
-          if [ "$TRANSLATE_FORCE" = "force" ]; then
-            echo "Modo FORCE: sobrescrevendo todas as traducoes"
-            python3 scripts/translate_locales.py --force
+          if [ "$TRANSLATE_FORCE" = force ]; then
+            python scripts/translate_locales.py --force
           else
-            python3 scripts/translate_locales.py
+            python scripts/translate_locales.py
           fi
-
-      - name: Check for changes
+      - name: Verificar mudanças
         id: changes
         run: |
-          git add locales/en.json locales/es.json
+          git add -- locales/pt.json locales/en.json locales/es.json locales/translation-state.json
           if git diff --cached --quiet; then
-            echo "changed=false" >> $GITHUB_OUTPUT
-            echo "Nenhuma mudanca nas traducoes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            echo "changed=true" >> $GITHUB_OUTPUT
-            echo "Traducoes atualizadas."
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-
-      - name: Commit translations
-        id: publish
+      - name: Salvar traduções
         if: steps.changes.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git commit -m "i18n: traduz en.json e es.json automaticamente a partir de pt.json [skip ci]"
-          # Autentica apenas nesta etapa, sem colocar o token na URL.
+          git commit -m "i18n: atualiza textos traduzidos"
           gh auth setup-git
+          # Nunca força o push. Se houver uma edição simultânea, fica para a próxima execução.
           git push origin HEAD:refs/heads/main
-
-      - name: Summary
-        if: always()
+  rebuild:
+    if: needs.translate.outputs.changed == 'true'
+    needs: translate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+    steps:
+      - name: Solicitar publicação das traduções
         env:
-          TRANSLATIONS_CHANGED: ${{ steps.changes.outputs.changed }}
-          PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
-        run: |
-          echo "### Translate Locales" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          if [ "$PUBLISH_OUTCOME" = "success" ]; then
-            echo "Traducoes de EN e ES foram geradas e commitadas." >> $GITHUB_STEP_SUMMARY
-          elif [ "$TRANSLATIONS_CHANGED" = "false" ]; then
-            echo "Nenhuma traducao nova necessaria." >> $GITHUB_STEP_SUMMARY
-          else
-            echo "A publicacao das traducoes nao foi concluida. Verifique o log." >> $GITHUB_STEP_SUMMARY
-          fi
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: gh api --method POST "repos/$REPOSITORY/pages/builds"

@@ -68,5 +68,11 @@
   "records.1.title": "Presentación en el Congreso de la UFBA",
   "records.1.context": "Universidad Federal de Bahía",
   "records.1.caption": "Ludmmilla Gonçalves y yo en la presentación oral de la obra “¿Pero realmente eres indio?”, durante el congreso de la UFBA.",
-  "records.1.alt": "Lídia Belas y Ludmilla Gonçalves durante una presentación en el congreso de la UFBA"
+  "records.1.alt": "Lídia Belas y Ludmilla Gonçalves durante una presentación en el congreso de la UFBA",
+  "affiliations.0.role": "Estudiante de grado en Ciencias Sociales — Antropología",
+  "affiliations.0.lab": "Facultad de Filosofía y Ciencias Humanas · UFBA",
+  "affiliations.0.period": "2023 — actualidad",
+  "affiliations.1.role": "Investigadora becaria",
+  "affiliations.1.lab": "Laboratorio de Humanidades Digitales de la UFBA",
+  "affiliations.1.period": "2025 — actualidad"
 }

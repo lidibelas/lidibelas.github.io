@@ -1,233 +1,211 @@
-# lidibelas.github.io
+# Site acadêmico — Lídia Belas
 
-Site acadêmico pessoal de **Lídia Belas**.
-🔗 **https://lidibelas.github.io**
+🌐 **[Abrir meu site](https://lidibelas.github.io/)**  
+🛠️ **[Editar conteúdo e preparar imagens](https://lidibelas.github.io/editor.html)**  
+📂 **[Abrir os arquivos no GitHub](https://github.com/lidibelas/lidibelas.github.io)**
 
----
+Este manual foi escrito para quem quer atualizar o próprio site **sem precisar programar**.
 
-## Arquivos do projeto
+## 1. Comece por aqui
 
-```
-├── config.js                 ← DADOS GLOBAIS (nome, foto, links, Lattes, ORCID, e-mail, idiomas)
-├── data/content.js           ← CONTEÚDO (trajetória, projetos, métodos, ferramentas, publicações)
-├── data/records.js           ← REGISTROS (fotos de eventos, mesas, apresentações)
-├── locales/pt.json           ← Textos em PT (FONTE — você edita este)
-├── locales/en.json           ← Textos em EN (traduzido automaticamente)
-├── locales/es.json           ← Textos em ES (traduzido automaticamente)
-├── index.html                ← Estrutura da página (editar só para adicionar/remover parágrafos ou seções)
-├── styles.css                ← Visual (cores no bloco :root)
-├── i18n.js                   ← Sistema de idiomas (não editar)
-├── images/profile/           ← Foto principal/profissional (home)
-├── images/about/             ← Fotos pessoais/biográficas (seção Sobre)
-├── images/records/           ← Fotos acadêmicas (seção Registros)
-├── images/institutions/      ← Logos institucionais (logo_1.png, logo_2.png, etc.)
-└── .nojekyll                 ← Diz ao GitHub Pages para não processar com Jekyll
-```
+O site tem uma área de edição simples. Ela fica fora do menu público e **não possui login nem botão que publica**. Você consegue editar os campos e gerar arquivos, mas somente sua conta do GitHub pode publicar mudanças.
 
----
-
-## O que editar para cada mudança
-
-### Dados pessoais (nome, e-mail, Lattes, ORCID, GitHub)
-→ Edite **`config.js`**
-
-- **E-mail:** troque o valor de `email:` (vazio = seção Contato desaparece)
-- **Lattes, ORCID, GitHub:** troque os valores dos campos correspondentes
-- **Vínculos institucionais:** edite o array `affiliations` em `config.js` (pode ter 1 ou vários) — detalhes na seção abaixo
-- **Logos institucionais:** suba as imagens em `images/institutions/` (`logo_1.png`, `logo_2.png`, etc.)
-
-### Trocar a foto principal (Home)
-1. Suba a foto para `images/profile/`
-2. Edite `config.js` → `photo:` com o caminho exato (ex: `"images/profile/Profile.jpg"`)
-3. Faça commit — o nome do arquivo tem que bater **exatamente** (maiúsculas/minúsculas)
-
-### Adicionar/tirar fotos do Sobre (galeria)
-1. Suba a foto para `images/about/` (qualquer nome: `minha_foto.jpg`, `aniversario.jpg`, etc.)
-2. Edite `config.js` → `aboutPhotos:` e adicione o caminho da foto:
-   ```
-   aboutPhotos: [
-     "images/about/turma_metalurgia.jpg",
-     "images/about/estudando.jpg",
-     "images/about/aniversario.jpg",
-     "images/about/bingo_lidia.jpg"
-   ]
-   ```
-3. **Para adicionar mais uma foto:** coloque o arquivo em `images/about/` e adicione uma linha `"images/about/NOME.jpg",` dentro do array (a última linha pode ter vírgula ou não)
-4. **Para tirar uma foto:** apague a linha correspondente dentro do array
-5. **Para deixar sem fotos:** `aboutPhotos: []` (array vazio = a coluna de fotos some)
-6. As fotos aparecem empilhadas (uma embaixo da outra) na ordem do array
-7. ⚠️ **Não separe caminhos por vírgula numa linha só** — cada foto precisa estar entre aspas e numa linha própria dentro do array
-
-### Alterar o texto da seção "Sobre mim"
-**Tudo no `locales/pt.json` — não precisa mexer no HTML.**
-
-```
-"about.label"              → título da seção ("Sobre mim")
-"about.p1"                 → 1º parágrafo
-"about.p2"                 → 2º parágrafo
-"about.p3"                 → 3º parágrafo
-"about.p4"                 → 4º parágrafo (fechamento)
-"about.affiliationLabel"   → rótulo do vínculo ("Vínculo institucional")
-```
-
-- **Mudar um parágrafo:** edita a chave no `pt.json` → commita → EN/ES traduzem sozinhos
-- **Mudar o título:** edita `"about.label"` → commita → "About me" / "Sobre mí" traduzidos automaticamente
-- **Adicionar um 5º parágrafo:** adiciona `"about.p5": "texto"` no `pt.json` **+** adiciona `<p class="prose" data-i18n="about.p5"></p>` no `index.html` após o `p4`
-- **Remover um parágrafo:** apaga a chave no `pt.json` **+** apaga a linha `<p ... data-i18n="about.p4"></p>` no `index.html`
-
-> ⚠️ **Resumo: onde mexer?**
-> - **Trocar o texto** de um parágrafo que já existe → só `pt.json`
-> - **Adicionar ou remover** um parágrafo (mudar a quantidade) → `pt.json` **+** `index.html`
-> - **Refazer o Sobre inteiro** (mudar estrutura, quantidade de parágrafos, ordem) → `index.html` + `pt.json`
-
-### Vínculos institucionais (adicionar, remover, trocar logos)
-
-→ Tudo no **`config.js`** → bloco `affiliations` (é um array, pode ter 1 ou vários vínculos)
-
-Cada vínculo é um bloco assim:
-```js
-{
-  role: "Bolsista pesquisadora",
-  lab: "Laboratório de Humanidades Digitais da UFBA",
-  labShort: "LABHDUFBA",
-  period: "2025 — atual",
-  logo: "images/institutions/logo_2.png",
-  url: "https://labhdufba.github.io/pt/"
-},
-```
-
-- **Trocar texto de um vínculo:** edita `role`, `lab`, `labShort` ou `period` direto no `config.js` — não precisa traduzir, esses campos não passam pelo `pt.json`
-- **Adicionar um vínculo novo:**
-  1. (Opcional) Suba a logo em `images/institutions/logo_3.png`
-  2. Copie um bloco `{ ... }` inteiro e cole depois do último vínculo
-  3. Troque os campos (`role`, `lab`, `period`, `logo`, `url`)
-  4. Faça commit
-- **Remover um vínculo:** apague o bloco `{ ... }` correspondente + a vírgula antes dele
-- **Trocar uma logo:** suba a nova imagem com o mesmo nome (ex: substitui `logo_1.png`) ou troque o caminho no campo `logo:`
-- **Sem logo:** `logo: ""` (vazio) = aparece só o texto, sem imagem quebrada
-- **Logo não clicável:** `url: ""` (vazio) = logo aparece mas não é clicável
-
-> ℹ️ As logos ficam em `images/institutions/`. Nomes genéricos (`logo_1.png`, `logo_2.png`, `logo_3.png`) facilitam trocar no futuro sem depender de nomes específicos de instituição.
-
-### Adicionar uma foto acadêmica (Registro)
-1. Suba a foto para `images/records/`
-2. Abra `data/records.js` e copie um bloco `{ ... }`:
-   ```js
-   {
-     image: "images/records/mesa-seminario-2025.jpg",
-     title: "Nome da mesa ou evento",
-     year: "2025",
-     context: "UFBA",
-     caption: "Breve descrição da minha participação.",
-     alt: "Lídia Belas apresentando na mesa X",
-     link: ""  // opcional: URL do evento
-   },
-   ```
-3. Adicione as chaves de tradução no `pt.json`:
-   ```
-   "records.2.title": "Nome da mesa ou evento",
-   "records.2.context": "UFBA",
-   "records.2.caption": "Breve descrição da minha participação.",
-   "records.2.alt": "Lídia Belas apresentando na mesa X"
-   ```
-   (o número `2` corresponde à posição do registro no array — `0`, `1`, `2`...)
-4. Faça commit — a foto aparece e EN/ES traduzem sozinhos
-
-> **Alterar legenda/ano:** edita `caption` ou `year` no `data/records.js` (e a chave correspondente no `pt.json` se for texto traduzível).
-> **Remover registro:** apaga o bloco `{ ... }` no `data/records.js` (e as chaves `records.N.*` no `pt.json`).
-
-### Adicionar trajetória ou projeto
-→ Edite `data/content.js` (estrutura do item) + `locales/pt.json` (textos)
-→ EN/ES traduzidos automaticamente pelo GitHub Actions
-
-### Mudar cores ou fontes
-→ Edite `styles.css` → bloco `:root`
-
-### Idiomas (padrão, esconder, adicionar)
-→ Tudo em `config.js`:
-- **Mudar idioma padrão:** `languages.default`
-- **Esconder um idioma:** remover do array `languages.active`
-- **Adicionar idioma novo:** criar `locales/<codigo>.json` (copiar de `pt.json`) + adicionar o código em `languages.active`
-
----
-
-## Imagens
-
-| Pasta | O que vai | Onde aparece |
-|---|---|---|
-| `images/profile/` | Foto principal/profissional | Home (abertura do site) |
-| `images/about/` | Fotos pessoais e biográficas (ensino médio, IFBA, infância) | Sobre mim |
-| `images/records/` | Fotos acadêmicas (congressos, mesas, apresentações) | Registros ("Em espaços acadêmicos") |
-| `images/institutions/` | Logos institucionais (`logo_1.png`, `logo_2.png`, etc.) | Vínculo institucional (dentro do Sobre) |
-
-**Regras:**
-- NÃO misturar as categorias — cada foto na sua pasta
-- Linux é **case-sensitive**: `Profile.jpg` ≠ `profile.jpg`
-- Cada pasta tem um `.gitkeep` para existir no Git mesmo sem imagens
-
----
-
-## Tradução automática (GitHub Actions)
-
-**Você só edita `locales/pt.json`.** O resto é automático.
-
-Quando você faz commit alterando o `pt.json`, o GitHub Actions traduz automaticamente para `en.json` e `es.json` usando a API MyMemory (gratuita, sem API key).
-
-- ✅ Edita **só `pt.json`** → EN e ES são traduzidos no deploy
-- ✅ Traduções manuais em `en.json`/`es.json` são **preservadas** (não sobrescritas)
-- ✅ Aparece na aba **Actions** do GitHub: "Translate Locales"
-- ✅ **Fallback:** se `en.json`/`es.json` não tiverem uma chave, o site mostra o texto em PT
-
-**Forçar re-tradução de tudo** (sobrescrever traduções manuais):
-→ GitHub → Actions → "Translate Locales" → Run workflow → digite: `force`
-
----
-
-## Regras do site
-
-- **Seção vazia = seção escondida.** Sem publicações? A seção não aparece (nem no menu).
-- **Campo vazio = campo escondido.** Sem e-mail? A seção Contato não aparece.
-- **Foto ausente = foto escondida.** Sem erro, sem placeholder, sem espaço vazio.
-- **Logo ausente = texto sem logo.** O vínculo institucional mostra só o texto.
-- **Nada de "TODO" na interface.** TODOs só no código/README.
-- **Não inventar dados.** Só incluir informações reais e verificáveis.
-
----
-
-## Minha alteração não apareceu — e agora?
-
-O site é publicado pelo **GitHub Pages** a cada commit na branch `main`. Deploy em **1–2 minutos**.
-
-1. Aguarde 1–2 minutos após o commit
-2. Abra https://lidibelas.github.io
-3. **Force o reload:**
-   - Computador: `Ctrl + Shift + R` (ou `Cmd + Shift + R` no Mac)
-   - Celular: limpe a aba e abra de novo, ou use aba anônima
-4. Se ainda não apareceu, vá na aba **Actions** no GitHub:
-   - Círculo amarelo girando = ainda rodando
-   - Check verde ✓ = terminou, site atualizado
-   - X vermelho = falhou — clique para ver o erro
-
-| Causa comum | Como resolver |
+| Quero… | O que faço |
 |---|---|
-| Cache do navegador | `Ctrl + Shift + R` ou aba anônima |
-| Deploy ainda rodando | Aguarde 1–2 minutos |
-| Deploy falhou | Aba Actions → clique no X vermelho |
-| Sintaxe quebrada em `records.js` | O arquivo precisa ser um array JS válido `var SITE_RECORDS = [...]` |
-| Nome de imagem errado | Linux é case-sensitive: `Profile.jpg` ≠ `profile.jpg` |
-| Commit na branch errada | O commit tem que ser na branch `main` |
+| Mudar um texto, a bio, o e-mail ou um link | Abrir o editor → alterar o campo → baixar `site.json` |
+| Adicionar um parágrafo no Sobre | Editor → Sobre mim → Parágrafos → Adicionar item |
+| Adicionar um projeto, trajetória ou publicação | Editor → Trajetória, projetos, métodos e publicações |
+| Adicionar fotos ou registros acadêmicos | Preparar a foto no editor → copiar o caminho → adicionar item no conteúdo |
+| Corrigir uma tradução | Editar o valor correspondente em `locales/en.json` ou `locales/es.json` |
+| Alterar a aparência | Só mexer em `styles.css` se realmente quiser alterar o design |
 
-> Cache do CDN do GitHub pode levar **até 10 minutos** (raro). Se depois disso + reload forçado não apareceu, há um problema real.
+**Regra de ouro:** as informações que aparecem no site estão em `data/site.json`. Nunca precisa repetir o mesmo texto em HTML e em outro arquivo. Os arquivos em `locales/` e os scripts são mantidos automaticamente ou por quem dá manutenção técnica.
 
----
+## 2. Como alterar qualquer informação (passo a passo)
 
-## Licença
+1. Abra o [editor do meu site](https://lidibelas.github.io/editor.html).
+2. Desça até **2. Editar informações**.
+3. Abra o grupo de informações que quer alterar. Os campos já aparecem preenchidos.
+4. Altere o que precisar. Se quiser acrescentar uma entrada, use **Adicionar item** dentro da lista adequada.
+5. Use **Baixar site.json atualizado**.
+6. Guarde o arquivo baixado. Ele é a sua edição. Se fechar a página antes de baixá-lo, as alterações se perdem.
+7. Publique pelo GitHub, seguindo a seção 5 abaixo.
 
-- **Código** (HTML, CSS, JS, configuração): [MIT](LICENSE)
-- **Conteúdo** (textos, fotos, dados acadêmicos): © Lídia Belas. Todos os direitos reservados.
+**Importante:** se você baixar um arquivo e quiser continuar editando depois, carregue essa cópia no campo **Carregar uma cópia de site.json**. Se outra pessoa editou o site depois de você baixar, abra o editor novamente para pegar o conteúdo mais recente antes de editar.
 
----
+### Sobre mim
 
-## Contribuindo
+Abra **Sobre mim — parágrafos** → **Parágrafos do Sobre**.
 
-Encontrou um bug ou tem uma sugestão? Veja o [guia de contribuição](CONTRIBUTING.md) ou abra uma [Issue](https://github.com/lidibelas/lidibelas.github.io/issues).
+- Para corrigir um parágrafo, altere a caixa de texto existente.
+- Para adicionar outro, use **Adicionar item** e escreva.
+- **Subir** e **Descer** mudam a ordem. Não é necessário editar HTML.
+- **Remover** exclui o parágrafo somente da sua edição; ainda não publica nada.
+- O primeiro parágrafo recebe o estilo de abertura e o último, quando há mais de um, recebe o estilo de fechamento.
+
+### Trajetória, projetos, métodos e publicações
+
+Abra **Trajetória, projetos, métodos e publicações**, depois a lista desejada.
+
+- **Trajetória:** período, título, instituição e descrição.
+- **Projetos:** período, título, descrição e marcadores. Para um novo marcador, use Adicionar item dentro de Marcadores.
+- **Métodos e ferramentas:** adicione, remova ou reorganize os itens.
+- **Produção acadêmica:** ano, título, periódico/congresso, autores e link verificável.
+
+Se você deixar uma dessas listas vazia, a seção correspondente é escondida automaticamente. Não invente informações só para preencher campos.
+
+### Dados pessoais e vínculos
+
+Abra **Dados pessoais, fotos e vínculos**.
+
+- Altere nome, e-mail, Lattes, ORCID e GitHub nos campos correspondentes.
+- Em **Vínculos institucionais**, adicione a função, instituição, sigla, período, logo e link.
+- Em **Agenda de pesquisa**, altere suas palavras-chave. O texto principal da agenda do site está em **Títulos e textos fixos (avançado)** → `research.focus`; os campos auxiliares de tema/abordagem não são apresentados separadamente.
+- Para mudar o subtítulo da página inicial, abra **Títulos e textos fixos (avançado)** → `hero.subtitle`; para a descrição da pesquisa da abertura, `hero.research`.
+
+## 3. Fotos: nunca envie o original sem preparar
+
+Uma foto pode conter informações invisíveis, como localização GPS, aparelho, data, nome de autor e outros metadados. E um arquivo enorme deixa a página lenta.
+
+**Prepare a imagem antes de enviar ao GitHub** — depois de um commit público, os metadados originais podem já estar no histórico, mesmo que você substitua ou apague o arquivo.
+
+1. No [editor](https://lidibelas.github.io/editor.html), abra **1. Preparar uma imagem**.
+2. Escolha a categoria.
+3. Selecione a fotografia original (JPEG, PNG ou WebP).
+4. Clique **Preparar imagem**. Confira a prévia, as dimensões e o tamanho.
+5. Clique **Baixar imagem preparada**. O editor gera uma nova imagem a partir dos pixels. A foto original permanece com você.
+6. Anote o caminho indicado, por exemplo, `images/records/meu-evento.jpg`.
+7. Use o arquivo **preparado**, não o original, no GitHub.
+
+| Categoria | Pasta | Máximo do maior lado | Máximo do arquivo | Como aparece |
+|---|---|---:|---:|---|
+| Foto principal | `images/profile/` | 1000 px | 350 KB | Retrato 3:4 |
+| Sobre | `images/about/` | 1200 px | 400 KB | Quadros 4:3 iguais |
+| Registros | `images/records/` | 1600 px | 500 KB | Grade 4:3 uniforme; 2 colunas no computador, 1 no celular |
+| Logos | `images/institutions/` | 512 px | 180 KB | Espaço quadrado, mantendo a proporção |
+
+O editor converte fotos em JPEG e logos em PNG. Fotos do Sobre e Registros são encaixadas sem esticar nem cortar; quando a proporção é diferente, sobra um fundo neutro. A foto principal mantém o recorte de retrato do design. As imagens ficam mais leves e são carregadas sob demanda.
+
+**Atenção:** uma foto pode mostrar dados pessoais no próprio conteúdo visual. A limpeza não apaga rostos, textos nem endereços visíveis. Verifique a prévia antes de publicar.
+
+### Trocar a foto principal
+
+Prepare uma foto na categoria **Foto de perfil**. No editor, em Dados pessoais, mude **Caminho da foto principal** para o caminho informado. Baixe `site.json`. Envie a foto e o JSON à mesma branch.
+
+### Adicionar fotos no Sobre
+
+Prepare a foto na categoria **Sobre mim**. Em Dados pessoais → Fotos do Sobre, adicione um item e cole o caminho indicado (com `images/about/`). Repita se desejar. Baixe o arquivo atualizado.
+
+### Adicionar um registro acadêmico
+
+Prepare a foto na categoria **Registro acadêmico**. Abra **Registros acadêmicos** e depois Adicionar item. Preencha:
+
+- **Caminho da imagem:** o caminho que o preparador informou.
+- **Título:** nome do evento ou atividade.
+- **Ano:** ano real.
+- **Evento/Instituição:** onde ocorreu.
+- **Legenda:** o que fez.
+- **Descrição da foto para acessibilidade:** descrição breve da foto para leitores de tela.
+- **Link do evento:** opcional.
+
+Pode reorganizar os registros com Subir/Descer. Os IDs internos são gerados pelo editor e não devem ser modificados — eles mantêm as traduções ligadas à entrada certa.
+
+## 4. Como as traduções funcionam
+
+O português é a fonte. Inglês e espanhol são derivados dele.
+
+- Você altera um texto em português uma vez, sem copiar para três idiomas.
+- Quando a alteração é publicada em `main`, o GitHub Actions traduz as chaves novas ou modificadas, usando o serviço MyMemory para esses **textos públicos**.
+- Traduções existentes e atuais são reaproveitadas.
+- Se você corrige manualmente uma tradução em inglês ou espanhol, ela é reconhecida e mantida. Se mudar o português dessa chave depois, a tradução pode precisar de nova atualização.
+- Parágrafos longos são divididos em trechos, não cortados.
+- Se o serviço estiver indisponível ou atingir seu limite, o texto novo aparece em português temporariamente, em vez de mostrar uma tradução desatualizada. Há uma nova tentativa semanal.
+- Após a automação salvar traduções, ela solicita que o GitHub Pages atualize a publicação.
+
+### A tradução não apareceu?
+
+1. Abra a aba [Actions](https://github.com/lidibelas/lidibelas.github.io/actions).
+2. Selecione **Translate Locales**.
+3. Confira o resultado da execução. Na saída aparece quantos campos ainda estão pendentes.
+4. Caso precise, clique **Run workflow**, selecione `main`, deixe o campo `force` vazio e confirme. Ele só tenta os textos pendentes.
+5. Use `force` **apenas** quando desejar retraduzir tudo, pois pode substituir traduções corrigidas manualmente.
+
+Se a publicação automática das traduções falhar mesmo após salvá-las, abra Settings → Pages e confira o build; solicite uma republicação ou peça ajuda. Não apague nem recrie os arquivos.
+
+## 5. Como publicar sem risco desnecessário
+
+**Melhor caminho: uma proposta de alteração (Pull Request), para testar antes de colocar no ar.** Não é preciso conhecer Git no terminal.
+
+### A. Criar uma versão de teste
+
+1. Entre no [repositório](https://github.com/lidibelas/lidibelas.github.io).
+2. Na aba **Code**, clique no seletor de branch, que normalmente mostra **main**.
+3. Escreva um nome simples, por exemplo `atualizacao-dezembro` (use letras e hífens), e escolha **Create branch** a partir da main.
+4. Confirme que o seletor agora mostra essa branch. Não edite o arquivo na main por engano.
+
+### B. Enviar os arquivos
+
+1. Se houver fotos, clique na pasta `images/`, depois na categoria correta (`profile`, `about`, `records` ou `institutions`).
+2. Use **Add file → Upload files**. Se não aparecer no celular, use o navegador em modo computador.
+3. Selecione as imagens preparadas. Não envie fotos originais; os nomes dos arquivos devem coincidir exatamente com os caminhos do editor.
+4. Em **Commit changes**, escreva uma breve descrição, confira a branch de teste e confirme.
+5. Volte para a raiz do repositório, ainda na branch de teste. Abra a pasta `data/`.
+6. Use **Add file → Upload files** e envie o `site.json` que o editor gerou. O arquivo irá substituir a versão antiga de mesmo nome.
+7. Confirme a alteração na branch de teste.
+
+### C. Conferir e publicar
+
+1. Volte ao repositório e clique em **Compare & pull request**. Confira que a base é `main` e a comparação é sua branch de teste.
+2. Dê um nome à alteração e clique **Create pull request**.
+3. Aguarde a verificação **Verificar site** (pode levar alguns minutos).
+   - 🟢 **Verde:** os testes passaram.
+   - 🟡 **Amarelo:** ainda está rodando.
+   - 🔴 **Vermelho:** não publique. Clique para ver o motivo (imagem grande, caminho inexistente, formato errado, conteúdo que não passa etc.). Corrija na mesma branch e aguarde os testes de novo.
+4. Confira a aba **Files changed** para ver apenas as mudanças esperadas.
+5. Clique em **Merge pull request → Confirm merge** somente com a verificação verde.
+6. Veja o [site](https://lidibelas.github.io/). Aguarde o Pages publicar. Depois confira as traduções.
+
+**Não faça alterações concorrentes na main enquanto aguarda a tradução.** O GitHub protege contra sobrescrita da edição; a automação pode tentar de novo mais tarde. Para páginas em cache, atualize num navegador privativo.
+
+## 6. Onde ficam as coisas (mapa simples)
+
+| Caminho | O que faz | Devo editar? |
+|---|---|---|
+| `data/site.json` | Toda a informação editável | Sim, de preferência pelo editor |
+| `images/profile/`, `about/`, `records/`, `institutions/` | Imagens preparadas | Sim |
+| `locales/en.json` e `es.json` | Traduções publicadas | Só para corrigir uma tradução |
+| `locales/pt.json` e `translation-state.json` | Arquivos derivados / controle da tradução | Não |
+| `index.html`, `styles.css`, `i18n.js` | Estrutura, visual e renderização segura | Não para atualizações comuns |
+| `editor.html`, `editor.css`, `editor.js` | Ferramenta de edição e imagem | Não |
+| `config.js`, `data/content.js`, `data/records.js` | Cópia de emergência antiga, usada apenas se o JSON central falhar | Não |
+| `scripts/`, `tests/`, `.github/workflows/` | Validação e automações | Não sem testes |
+| `agents/` e `AGENTS.md` | Regras de manutenção para pessoas e agentes | Sim, se quiser mudar as regras |
+| `404.html`, `404.css` | Página para endereços inexistentes | Não para atualizações comuns |
+
+O Lattes continua disponível pelo link do perfil. O cache do Lattes tem seu próprio processo técnico; não há sincronização automática confiável com o portal.
+
+## 7. Segurança e boas práticas
+
+- Ative a autenticação em duas etapas no GitHub.
+- Não coloque senhas, tokens, chaves, documentos privados ou backups contendo os originais de fotos no repositório público.
+- Faça a preparação de imagens localmente. O editor não tem credenciais e não publica.
+- Nunca desative as regras de segurança do navegador para fazer uma alteração funcionar.
+- Faça as mudanças em branch separada e verifique antes de mesclar.
+- O GitHub é o local de publicação. Não é necessário pagar por outra plataforma.
+- Nenhuma medida garante invulnerabilidade total. Históricos antigos podem reter dados já publicados.
+
+## 8. Para manutenção técnica
+
+Os testes automáticos validam IDs únicos, campos de texto, links e caminhos de imagem, dimensões, tamanho e metadados; também testam a página em Chrome para computador e celular, idiomas, inclusão de conteúdo, segurança e o editor.
+
+```bash
+python -m pip install Pillow==13.0.0 playwright==1.62.0
+python -m playwright install chrome
+python tests/test_site.py
+python tests/browser_test.py
+python scripts/translate_locales.py --dry-run
+```
+
+Leia também [AGENTS.md](AGENTS.md) e [agents/guardrails.md](agents/guardrails.md) antes de alterar o código.
+
+**Licença:** código MIT; conteúdo, fotografias e informações acadêmicas © Lídia Belas.
