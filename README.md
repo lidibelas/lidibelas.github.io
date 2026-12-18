@@ -1,14 +1,15 @@
 # Site acadêmico — Lídia Belas
 
 🌐 **[Abrir meu site](https://lidibelas.github.io/)**  
-🛠️ **[Editar conteúdo e preparar imagens](https://lidibelas.github.io/editor.html)**  
 📂 **[Abrir os arquivos no GitHub](https://github.com/lidibelas/lidibelas.github.io)**
 
 Este manual foi escrito para quem quer atualizar o próprio site **sem precisar programar**.
 
 ## 1. Comece por aqui
 
-O site tem uma área de edição simples. Ela fica fora do menu público e **não possui login nem botão que publica**. Você consegue editar os campos e gerar arquivos, mas somente sua conta do GitHub pode publicar mudanças.
+O editor é uma **ferramenta pessoal fora do site público**. Ele não faz parte deste repositório: guarde o arquivo HTML na sua Biblioteca pessoal e no seu dispositivo, sem enviá-lo ao GitHub. Ele funciona localmente, sem login e sem transmitir seus textos ou fotos. Somente uma conta autorizada no GitHub pode publicar mudanças.
+
+**Para abrir o editor:** baixe o arquivo pessoal da sua Biblioteca e abra o HTML em um navegador atualizado, de preferência no computador. Não precisa instalar nada. No celular, a abertura de HTML local varia conforme o navegador; se não funcionar, use o computador. Você também pode editar o arquivo central diretamente no GitHub, desde que preserve o formato JSON. Para imagens, use a ferramenta local antes de enviá-las.
 
 | Quero… | O que faço |
 |---|---|
@@ -23,15 +24,15 @@ O site tem uma área de edição simples. Ela fica fora do menu público e **nã
 
 ## 2. Como alterar qualquer informação (passo a passo)
 
-1. Abra o [editor do meu site](https://lidibelas.github.io/editor.html).
-2. Desça até **2. Editar informações**.
+1. Abra a [versão mais recente de site.json no GitHub](https://github.com/lidibelas/lidibelas.github.io/blob/main/data/site.json) e clique em **Download raw file** (ícone de baixar arquivo original), para baixar o JSON atualizado.
+2. Abra o editor pessoal baixado da sua Biblioteca no navegador. Desça até **2. Editar informações** e, em **Carregar site.json baixado do GitHub**, selecione o arquivo que acabou de baixar.
 3. Abra o grupo de informações que quer alterar. Os campos já aparecem preenchidos.
 4. Altere o que precisar. Se quiser acrescentar uma entrada, use **Adicionar item** dentro da lista adequada.
 5. Use **Baixar site.json atualizado**.
 6. Guarde o arquivo baixado. Ele é a sua edição. Se fechar a página antes de baixá-lo, as alterações se perdem.
 7. Publique pelo GitHub, seguindo a seção 5 abaixo.
 
-**Importante:** se você baixar um arquivo e quiser continuar editando depois, carregue essa cópia no campo **Carregar uma cópia de site.json**. Se outra pessoa editou o site depois de você baixar, abra o editor novamente para pegar o conteúdo mais recente antes de editar.
+**Importante:** se você baixar um arquivo e quiser continuar editando depois, carregue essa cópia no campo **Carregar site.json baixado do GitHub**. Se outra pessoa editou o site depois de você baixar, baixe o site.json atual do GitHub novamente antes de editar.
 
 ### Sobre mim
 
@@ -69,7 +70,7 @@ Uma foto pode conter informações invisíveis, como localização GPS, aparelho
 
 **Prepare a imagem antes de enviar ao GitHub** — depois de um commit público, os metadados originais podem já estar no histórico, mesmo que você substitua ou apague o arquivo.
 
-1. No [editor](https://lidibelas.github.io/editor.html), abra **1. Preparar uma imagem**.
+1. No editor pessoal aberto no seu dispositivo, abra **1. Preparar uma imagem**.
 2. Escolha a categoria.
 3. Selecione a fotografia original (JPEG, PNG ou WebP).
 4. Clique **Preparar imagem**. Confira a prévia, as dimensões e o tamanho.
@@ -176,7 +177,6 @@ Se a publicação automática das traduções falhar mesmo após salvá-las, abr
 | `locales/en.json` e `es.json` | Traduções publicadas | Só para corrigir uma tradução |
 | `locales/pt.json` e `translation-state.json` | Arquivos derivados / controle da tradução | Não |
 | `index.html`, `styles.css`, `i18n.js` | Estrutura, visual e renderização segura | Não para atualizações comuns |
-| `editor.html`, `editor.css`, `editor.js` | Ferramenta de edição e imagem | Não |
 | `config.js`, `data/content.js`, `data/records.js` | Cópia de emergência antiga, usada apenas se o JSON central falhar | Não |
 | `scripts/`, `tests/`, `.github/workflows/` | Validação e automações | Não sem testes |
 | `agents/` e `AGENTS.md` | Regras de manutenção para pessoas e agentes | Sim, se quiser mudar as regras |
@@ -188,7 +188,7 @@ O Lattes continua disponível pelo link do perfil. O cache do Lattes tem seu pr�
 
 - Ative a autenticação em duas etapas no GitHub.
 - Não coloque senhas, tokens, chaves, documentos privados ou backups contendo os originais de fotos no repositório público.
-- Faça a preparação de imagens localmente. O editor não tem credenciais e não publica.
+- Faça a preparação de imagens localmente. O editor pessoal não tem credenciais, não publica e não deve ser enviado ao repositório público.
 - Nunca desative as regras de segurança do navegador para fazer uma alteração funcionar.
 - Faça as mudanças em branch separada e verifique antes de mesclar.
 - O GitHub é o local de publicação. Não é necessário pagar por outra plataforma.
@@ -196,7 +196,7 @@ O Lattes continua disponível pelo link do perfil. O cache do Lattes tem seu pr�
 
 ## 8. Para manutenção técnica
 
-Os testes automáticos validam IDs únicos, campos de texto, links e caminhos de imagem, dimensões, tamanho e metadados; também testam a página em Chrome para computador e celular, idiomas, inclusão de conteúdo, segurança e o editor.
+Os testes automáticos validam IDs únicos, campos de texto, links e caminhos de imagem, dimensões, tamanho e metadados; também testam a página em Chrome para computador e celular, idiomas, inclusão de conteúdo, segurança e a ausência da antiga página de edição pública.
 
 ```bash
 python -m pip install Pillow==13.0.0 playwright==1.62.0
