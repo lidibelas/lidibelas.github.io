@@ -89,8 +89,8 @@
       "translation": "In academic spaces"
     },
     "projects.label": {
-      "source": "Projetos",
-      "translation": "Projects"
+      "source": "Projetos de pesquisa",
+      "translation": "Research projects"
     },
     "publications.label": {
       "source": "Produção acadêmica",
@@ -180,29 +180,13 @@
       "source": "Sociabilidade online",
       "translation": "Online sociability"
     },
-    "trajectory.pibic2025.title": {
-      "source": "PIBIC — Desinformação em saúde, sociologia digital e polarização política no Brasil",
-      "translation": "PIBIC — Disinformation in health, digital sociology and political polarization in Brazil"
-    },
-    "trajectory.pibic2025.desc": {
-      "source": "Projeto de iniciação científica desenvolvido no contexto do LABHDUFBA.",
-      "translation": "Scientific initiation project developed in the context of LABHDUFBA."
-    },
-    "trajectory.pibic2026.title": {
-      "source": "PIBIC — Recuperação semântica e organização de corpus multimodal para arquitetura aplicada às Ciências Sociais",
-      "translation": "PIBIC — Semantic recovery and organization of multimodal corpus for architecture applied to the Social Sciences"
-    },
-    "trajectory.pibic2026.desc": {
-      "source": "Projeto de iniciação científica desenvolvido no contexto do LABHDUFBA.",
-      "translation": "Scientific initiation project developed in the context of LABHDUFBA."
-    },
     "projects.desinformacao-saude.title": {
       "source": "Ecossistemas multiplataformas e ataques a integridade da informação em saúde: os movimentos antivacina no Brasil",
       "translation": "Multi-platform ecosystems and attacks on the integrity of health information: the anti-vaccine movements in Brazil"
     },
     "projects.desinformacao-saude.desc": {
-      "source": "Projeto de iniciação científica sobre desinformação em saúde, sociologia digital e polarização política, desenvolvido no LABHDUFBA, em parceria com o Instituto de Saúde Coletiva",
-      "translation": "Scientific initiation project on health disinformation, digital sociology and political polarization, developed at LABHDUFBA, in partnership with the Institute of Collective Health"
+      "source": "Plano de trabalho: Desinformação em saúde, sociologia digital e polarização política no Brasil. Iniciação científica desenvolvida no LABHDUFBA, em parceria com o Instituto de Saúde Coletiva.",
+      "translation": "Work plan: Health disinformation, digital sociology and political polarization in Brazil. Undergraduate research conducted at LABHDUFBA, in partnership with the Institute of Collective Health."
     },
     "projects.desinformacao-saude.tags.0": {
       "source": "PIBIC",
@@ -217,6 +201,30 @@
       "translation": "Digital sociology"
     },
     "projects.desinformacao-saude.tags.3": {
+      "source": "LABHDUFBA",
+      "translation": "LABHDUFBA"
+    },
+    "projects.pibic2026.title": {
+      "source": "Recuperação semântica e organização de corpus multimodal para arquitetura aplicada às Ciências Sociais",
+      "translation": "Semantic retrieval and organization of a multimodal corpus for architecture applied to the Social Sciences"
+    },
+    "projects.pibic2026.desc": {
+      "source": "Plano de trabalho de iniciação científica em andamento no LABHDUFBA · UFBA.",
+      "translation": "Ongoing undergraduate research work plan at LABHDUFBA · UFBA."
+    },
+    "projects.pibic2026.tags.0": {
+      "source": "PIBIC",
+      "translation": "PIBIC"
+    },
+    "projects.pibic2026.tags.1": {
+      "source": "Recuperação semântica",
+      "translation": "Semantic retrieval"
+    },
+    "projects.pibic2026.tags.2": {
+      "source": "Corpus multimodal",
+      "translation": "Multimodal corpus"
+    },
+    "projects.pibic2026.tags.3": {
       "source": "LABHDUFBA",
       "translation": "LABHDUFBA"
     },
@@ -435,8 +443,8 @@
       "translation": "En espacios académicos"
     },
     "projects.label": {
-      "source": "Projetos",
-      "translation": "Proyectos"
+      "source": "Projetos de pesquisa",
+      "translation": "Proyectos de investigación"
     },
     "publications.label": {
       "source": "Produção acadêmica",
@@ -526,29 +534,13 @@
       "source": "Sociabilidade online",
       "translation": "Sociabilidad online"
     },
-    "trajectory.pibic2025.title": {
-      "source": "PIBIC — Desinformação em saúde, sociologia digital e polarização política no Brasil",
-      "translation": "PIBIC — Desinformación en salud, sociología digital y polarización política en Brasil"
-    },
-    "trajectory.pibic2025.desc": {
-      "source": "Projeto de iniciação científica desenvolvido no contexto do LABHDUFBA.",
-      "translation": "Proyecto de iniciación científica desarrollado en el contexto de LABHDUFBA."
-    },
-    "trajectory.pibic2026.title": {
-      "source": "PIBIC — Recuperação semântica e organização de corpus multimodal para arquitetura aplicada às Ciências Sociais",
-      "translation": "PIBIC — Recuperación semántica y organización de corpus multimodal para la arquitectura aplicada a las Ciencias Sociales"
-    },
-    "trajectory.pibic2026.desc": {
-      "source": "Projeto de iniciação científica desenvolvido no contexto do LABHDUFBA.",
-      "translation": "Proyecto de iniciación científica desarrollado en el contexto de LABHDUFBA."
-    },
     "projects.desinformacao-saude.title": {
       "source": "Ecossistemas multiplataformas e ataques a integridade da informação em saúde: os movimentos antivacina no Brasil",
       "translation": "Ecosistemas multiplataforma y ataques a la integridad de la información sanitaria: los movimientos antivacunas en Brasil"
     },
     "projects.desinformacao-saude.desc": {
-      "source": "Projeto de iniciação científica sobre desinformação em saúde, sociologia digital e polarização política, desenvolvido no LABHDUFBA, em parceria com o Instituto de Saúde Coletiva",
-      "translation": "Proyecto de iniciación científica sobre desinformación en salud, sociología digital y polarización política, desarrollado en LABHDUFBA, en alianza con el Instituto de Salud Colectiva"
+      "source": "Plano de trabalho: Desinformação em saúde, sociologia digital e polarização política no Brasil. Iniciação científica desenvolvida no LABHDUFBA, em parceria com o Instituto de Saúde Coletiva.",
+      "translation": "Plan de trabajo: Desinformación en salud, sociología digital y polarización política en Brasil. Iniciación científica desarrollada en LABHDUFBA, en colaboración con el Instituto de Salud Colectiva."
     },
     "projects.desinformacao-saude.tags.0": {
       "source": "PIBIC",
@@ -563,6 +555,30 @@
       "translation": "Sociología digital"
     },
     "projects.desinformacao-saude.tags.3": {
+      "source": "LABHDUFBA",
+      "translation": "LABHDUFBA"
+    },
+    "projects.pibic2026.title": {
+      "source": "Recuperação semântica e organização de corpus multimodal para arquitetura aplicada às Ciências Sociais",
+      "translation": "Recuperación semántica y organización de un corpus multimodal para la arquitectura aplicada a las Ciencias Sociales"
+    },
+    "projects.pibic2026.desc": {
+      "source": "Plano de trabalho de iniciação científica em andamento no LABHDUFBA · UFBA.",
+      "translation": "Plan de trabajo de iniciación científica en curso en LABHDUFBA · UFBA."
+    },
+    "projects.pibic2026.tags.0": {
+      "source": "PIBIC",
+      "translation": "PIBIC"
+    },
+    "projects.pibic2026.tags.1": {
+      "source": "Recuperação semântica",
+      "translation": "Recuperación semántica"
+    },
+    "projects.pibic2026.tags.2": {
+      "source": "Corpus multimodal",
+      "translation": "Corpus multimodal"
+    },
+    "projects.pibic2026.tags.3": {
       "source": "LABHDUFBA",
       "translation": "LABHDUFBA"
     },

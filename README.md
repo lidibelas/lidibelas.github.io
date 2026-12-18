@@ -49,8 +49,8 @@ Abra **Sobre mim — parágrafos** → **Parágrafos do Sobre**.
 
 Abra **Trajetória, projetos, métodos e publicações**, depois a lista desejada.
 
-- **Trajetória:** período, título, instituição e descrição.
-- **Projetos:** período, título, descrição e marcadores. Para um novo marcador, use Adicionar item dentro de Marcadores.
+- **Trajetória:** período, título, instituição e descrição. Por enquanto a lista está vazia e a seção e o link do menu estão ocultos. Para reativá-la futuramente, basta adicionar um item; não repita os planos de trabalho já apresentados em Projetos de pesquisa.
+- **Projetos de pesquisa:** período, título, descrição (incluindo o plano de trabalho, quando houver, e a instituição) e marcadores. Para um novo marcador, use Adicionar item dentro de Marcadores.
 - **Métodos e ferramentas:** adicione, remova ou reorganize os itens.
 - **Produção acadêmica:** ano, título, periódico/congresso, autores e link verificável.
 
