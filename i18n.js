@@ -16,15 +16,60 @@
   var content = (typeof SITE_CONTENT !== 'undefined') ? SITE_CONTENT : { trajectory: [], projects: [], methods: [], tools: [], publications: [] };
   var records = (typeof SITE_RECORDS !== 'undefined') ? SITE_RECORDS : [];
 
-  // Só códigos de idioma válidos podem formar o caminho de um arquivo.
-  var SUPPORTED = (config.languages.active || ['pt']).filter(function (lang) {
-    return typeof lang === 'string' && /^[a-z]{2,3}(?:-[a-zA-Z0-9]{2,8})*$/.test(lang);
-  });
-  if (SUPPORTED.length === 0) SUPPORTED = ['pt'];
-  var DEFAULT_LANG = SUPPORTED.indexOf(config.languages.default) >= 0 ?
-    config.languages.default : SUPPORTED[0];
-  var currentLang = DEFAULT_LANG;
+  var SUPPORTED = ['pt', 'en', 'es'];
+  var DEFAULT_LANG = 'pt';
+  var currentLang = 'pt';
   var translations = Object.create(null);
+  var sourceTexts = null;
+  var translationState = null;
+  var paragraphs = null;
+
+  // A fonte de conteúdo é JSON, não código executável. Os arquivos antigos
+  // são apenas uma cópia de emergência se a fonte estiver indisponível.
+  function useSiteData(site) {
+    var source = translationMap(site.texts);
+    var add = function(key, value) {
+      if (typeof value !== 'string') throw new Error('Campo de texto inválido');
+      source[key] = value;
+    };
+    function addList(prefix, list) {
+      list.forEach(function(item) { add(prefix + item.id, item.text); });
+    }
+    var cfg = site.config, data = site.content, rec = site.records;
+    addList('about.', site.about.paragraphs);
+    addList('research.keywords.', cfg.researchAgenda.keywords);
+    ['trajectory', 'projects'].forEach(function(group) {
+      data[group].forEach(function(item) {
+        ['title', 'desc'].forEach(function(field) { add(group + '.' + item.id + '.' + field, item[field]); });
+        if (group === 'projects') addList('projects.' + item.id + '.tags.', item.tags || []);
+      });
+    });
+    addList('methods.list.', data.methods);
+    addList('tools.list.', data.tools);
+    rec.forEach(function(item) {
+      ['title', 'context', 'caption', 'alt'].forEach(function(field) { add('records.' + item.id + '.' + field, item[field]); });
+    });
+    cfg.affiliations.forEach(function(item) {
+      ['role', 'lab', 'period'].forEach(function(field) { add('affiliations.' + item.id + '.' + field, item[field]); });
+    });
+    data.publications.forEach(function(item) {
+      add('publications.' + item.id + '.title', item.title);
+      add('publications.' + item.id + '.venue', item.venue || '');
+    });
+    if (!cfg.languages || !Array.isArray(cfg.languages.active) || !Array.isArray(cfg.aboutPhotos)) throw new Error('Configuração inválida');
+    paragraphs = site.about.paragraphs;
+    config = cfg;
+    content = data;
+    records = rec;
+    sourceTexts = source;
+  }
+
+  function getJson(path) {
+    return fetch(path).then(function(response) {
+      if (!response.ok) throw new Error('Arquivo indisponível: ' + path);
+      return response.json();
+    });
+  }
 
   // Os arquivos JSON contêm texto, nunca HTML. Ignora tipos inesperados e
   // armazena as traduções em um objeto sem protótipo.
@@ -95,59 +140,28 @@
     return DEFAULT_LANG;
   }
 
-  // --- Translation cascade ---
-  // When loading a non-default language, we first load the default (pt)
-  // then overlay the target language on top. Missing keys in en/es
-  // automatically fall back to pt — so Lídia only needs to edit pt.json
-  // and the site works in all languages (pt text shows until she translates).
+  // Só sobrepõe traduções cujo original corresponde à fonte atual.
+  // Durante uma atualização, o texto novo em PT aparece até EN/ES estarem prontos.
   var defaultTranslations = Object.create(null);
-
+  var languageCache = Object.create(null);
   function loadTranslations(lang) {
     if (SUPPORTED.indexOf(lang) < 0) lang = DEFAULT_LANG;
-    if (lang === DEFAULT_LANG) {
-      return fetch('locales/' + lang + '.json')
-        .then(function (r) {
-          if (!r.ok) throw new Error(r.status);
-          return r.json();
-        })
-        .then(function (data) {
-          defaultTranslations = translationMap(data);
-          return defaultTranslations;
-        })
-        .catch(function (e) {
-          console.warn('Não carregou locales/' + lang + '.json:', e);
-          return Object.create(null);
-        });
-    }
-    // Non-default: load default first, then overlay target
-    var p1 = (Object.keys(defaultTranslations).length > 0)
-      ? Promise.resolve(defaultTranslations)
-      : fetch('locales/' + DEFAULT_LANG + '.json')
-        .then(function (r) {
-          if (!r.ok) throw new Error(r.status);
-          return r.json();
-        })
-        .then(translationMap)
-        .catch(function () { return Object.create(null); });
-    return p1.then(function (base) {
+    var basePromise = sourceTexts ? Promise.resolve(sourceTexts) :
+      (Object.keys(defaultTranslations).length ? Promise.resolve(defaultTranslations) :
+        getJson('locales/pt.json').then(translationMap).catch(function() { return Object.create(null); }));
+    return basePromise.then(function(base) {
       defaultTranslations = base;
-      return fetch('locales/' + lang + '.json')
-        .then(function (r) {
-          if (!r.ok) throw new Error(r.status);
-          return r.json();
-        })
-        .then(function (target) {
-          // Merge: base (pt) + target (en/es) — target wins for keys it has
-          var merged = Object.create(null);
-          target = translationMap(target);
-          Object.keys(base).forEach(function (k) { merged[k] = base[k]; });
-          Object.keys(target).forEach(function (k) { merged[k] = target[k]; });
-          return merged;
-        })
-        .catch(function (e) {
-          console.warn('Não carregou locales/' + lang + '.json, usando ' + DEFAULT_LANG + ':', e);
-          return base; // fallback to default entirely
+      if (lang === DEFAULT_LANG) return base;
+      if (!languageCache[lang]) languageCache[lang] = getJson('locales/' + lang + '.json').then(translationMap).catch(function() { return Object.create(null); });
+      return languageCache[lang].then(function(target) {
+        var merged = Object.create(null);
+        Object.keys(base).forEach(function(key) {
+          merged[key] = base[key];
+          var entry = translationState && translationState[lang] && translationState[lang][key];
+          if (target[key] && (!sourceTexts || (entry && entry.source === base[key]))) merged[key] = target[key];
         });
+        return merged;
+      });
     });
   }
 
@@ -198,7 +212,7 @@
   // --- Rendering ---
 
   function renderAll(t) {
-    renderNav(t);
+    document.querySelectorAll('.wordmark, .hero-title').forEach(function(el) { el.textContent = config.name; });
     renderLangSwitcher();
     renderHeroPhoto();
     renderAbout(t);
@@ -210,6 +224,7 @@
     renderMethods(t);
     renderContact(t);
     renderFooter(t);
+    renderNav(t);
     observeReveals();
   }
 
@@ -251,6 +266,8 @@
       var button = node('button', 'lang-btn', labels[lang] || lang);
       button.setAttribute('data-lang', lang);
       button.setAttribute('aria-label', lang);
+      button.classList.toggle('active', lang === currentLang);
+      button.setAttribute('aria-pressed', String(lang === currentLang));
       button.addEventListener('click', function () { switchLang(lang); });
       sw.appendChild(button);
     });
@@ -264,61 +281,48 @@
       heroPhotoEl.style.display = 'none';
       return;
     }
-    var heroImg = new Image();
-    heroImg.onload = function () {
-      var image = imageNode(src, 'Lídia Belas', 'hero-photo-img');
-      if (image) heroPhotoEl.replaceChildren(image);
-      heroPhotoEl.style.display = 'block';
-    };
-    heroImg.onerror = function () { heroPhotoEl.style.display = 'none'; };
-    heroImg.src = src;
+    var heroImg = imageNode(src, config.name, 'hero-photo-img');
+    heroImg.width = 600;
+    heroImg.height = 800;
+    heroImg.fetchPriority = 'high';
+    heroImg.decoding = 'async';
+    heroImg.addEventListener('error', function() { heroPhotoEl.style.display = 'none'; });
+    heroPhotoEl.replaceChildren(heroImg);
+    heroPhotoEl.style.display = 'block';
   }
 
-  // Sobre: fotos pessoais e vínculos institucionais.
+  // Parágrafos flexíveis: basta adicionar/remover itens na fonte de conteúdo.
   function renderAbout(t) {
+    var textContainer = document.getElementById('about-paragraphs');
+    if (textContainer && paragraphs) {
+      textContainer.replaceChildren();
+      paragraphs.filter(function(p) { return p.text.trim(); }).forEach(function(p, i, list) {
+        var cls = 'prose' + (i === 0 ? ' prose-lead' : '') + (i === list.length - 1 && i > 0 ? ' about-closing' : '');
+        textContainer.appendChild(node('p', cls, t['about.' + p.id] || p.text));
+      });
+    } else if (textContainer) {
+      textContainer.replaceChildren();
+      Object.keys(t).filter(function(k) { return /^about\.p\d+$/.test(k); }).sort(function(a,b) { return Number(a.slice(7)) - Number(b.slice(7)); }).forEach(function(k,i,list) {
+        textContainer.appendChild(node('p', 'prose' + (i === 0 ? ' prose-lead' : '') + (i === list.length-1 && i>0 ? ' about-closing' : ''), t[k]));
+      });
+    }
     var photoEl = document.getElementById('about-photo');
     var layoutEl = document.querySelector('.about-layout');
-    var photoList = [];
-    if (Array.isArray(config.aboutPhotos) && config.aboutPhotos.length > 0) {
-      photoList = config.aboutPhotos;
-    } else if (config.aboutPhoto) {
-      photoList = [config.aboutPhoto];
-    }
-    photoList = photoList.filter(function (src) { return safeUrl(src, true); });
-
-    if (photoEl && photoList.length > 0) {
-      var loaded = 0;
-      var results = [];
-      photoList.forEach(function (src, idx) {
-        var img = new Image();
-        img.onload = function () {
-          results[idx] = src;
-          finished();
-        };
-        img.onerror = finished;
-        img.src = src;
-      });
-
-      function finished() {
-        loaded++;
-        if (loaded !== photoList.length) return;
-        var valid = results.filter(Boolean);
-        if (!valid.length) {
-          photoEl.style.display = 'none';
-          if (layoutEl) layoutEl.classList.add('no-photo');
-          return;
-        }
-        photoEl.replaceChildren();
-        valid.forEach(function (src) {
-          var image = imageNode(src, 'Lídia Belas', 'about-photo-img');
-          if (image) photoEl.appendChild(image);
+    var photoList = Array.isArray(config.aboutPhotos) ? config.aboutPhotos : [];
+    if (photoEl && layoutEl) {
+      photoEl.replaceChildren();
+      photoList.forEach(function(src) {
+        var image = imageNode(src, config.name, 'about-photo-img');
+        if (!image) return;
+        image.width = 480; image.height = 360; image.loading = 'lazy'; image.decoding = 'async';
+        image.addEventListener('error', function() {
+          image.remove();
+          if (!photoEl.children.length) { photoEl.hidden = true; layoutEl.classList.add('no-photo'); }
         });
-        photoEl.style.display = 'block';
-        if (layoutEl) layoutEl.classList.remove('no-photo');
-      }
-    } else if (photoEl) {
-      photoEl.style.display = 'none';
-      if (layoutEl) layoutEl.classList.add('no-photo');
+        photoEl.appendChild(image);
+      });
+      photoEl.hidden = !photoEl.children.length;
+      layoutEl.classList.toggle('no-photo', photoEl.hidden);
     }
 
     var affEl = document.getElementById('about-affiliation');
@@ -358,9 +362,9 @@
         logoImg.src = logo;
       }
       var copy = node('div', 'aff-text');
-      copy.appendChild(node('div', 'aff-role', aff.role));
-      copy.appendChild(node('div', 'aff-lab', aff.lab + (aff.labShort ? ' (' + aff.labShort + ')' : '')));
-      copy.appendChild(node('div', 'aff-period', aff.period));
+      copy.appendChild(node('div', 'aff-role', t['affiliations.' + aff.id + '.role'] || aff.role));
+      copy.appendChild(node('div', 'aff-lab', (t['affiliations.' + aff.id + '.lab'] || aff.lab) + (aff.labShort ? ' (' + aff.labShort + ')' : '')));
+      copy.appendChild(node('div', 'aff-period', t['affiliations.' + aff.id + '.period'] || aff.period));
       block.appendChild(copy);
       affEl.appendChild(block);
     });
@@ -372,8 +376,8 @@
     var keywords = config.researchAgenda.keywords || [];
     container.replaceChildren();
     keywords.forEach(function (kw, i) {
-      var key = 'research.keywords.' + i;
-      container.appendChild(node('span', 'keyword', t[key] || kw));
+      var key = 'research.keywords.' + (kw.id !== undefined ? kw.id : i);
+      container.appendChild(node('span', 'keyword', t[key] || kw.text || kw));
     });
   }
 
@@ -385,6 +389,7 @@
       hideSection('trajectory');
       return;
     }
+    document.getElementById('trajectory').removeAttribute('hidden');
     container.replaceChildren();
     items.forEach(function (item) {
       var titleKey = 'trajectory.' + item.id + '.title';
@@ -411,17 +416,19 @@
     section.removeAttribute('hidden');
     var grid = node('div', 'records-grid');
     records.forEach(function (r, i) {
-      var cls = i === 0 && records.length > 1 ? 'record-card record-featured' : 'record-card';
+      var cls = 'record-card';
       var card = node('figure', cls + ' reveal');
-      card.id = 'record-' + i;
-      var rt = function (field) { return t['records.' + i + '.' + field] || r[field] || ''; };
+      var recordId = r.id !== undefined ? r.id : i;
+      card.id = 'record-' + recordId;
+      var rt = function (field) { return t['records.' + recordId + '.' + field] || r[field] || ''; };
       var wrap = node('div', 'record-image-wrap');
       var img = imageNode(r.image, rt('alt') || rt('title'), 'record-img');
-      if (!img) {
-        card.style.display = 'none';
-      } else {
+      if (!img) return;
+      else {
         img.loading = 'lazy';
-        img.addEventListener('error', function () { card.style.display = 'none'; });
+        img.decoding = 'async';
+        img.width = 640; img.height = 480;
+        img.addEventListener('error', function () { card.remove(); if (grid.isConnected && !grid.children.length) { hideSection('records'); renderNav(t); } });
         var link = externalLink(r.link, '');
         if (link) {
           link.appendChild(img);
@@ -429,9 +436,7 @@
         } else {
           wrap.appendChild(img);
         }
-        var check = new Image();
-        check.onerror = function () { card.style.display = 'none'; };
-        check.src = img.getAttribute('src');
+
       }
       card.appendChild(wrap);
       var caption = node('figcaption', 'record-caption');
@@ -444,6 +449,7 @@
       grid.appendChild(card);
     });
     container.replaceChildren(grid);
+    if (!grid.children.length) hideSection('records');
   }
 
   function renderProjects(t) {
@@ -468,8 +474,8 @@
       if (p.tags && p.tags.length) {
         var tags = node('div', 'project-tags');
         p.tags.forEach(function (tag, i) {
-          var key = 'projects.' + p.id + '.tags.' + i;
-          tags.appendChild(node('span', 'project-tag', t[key] || tag));
+          var key = 'projects.' + p.id + '.tags.' + (tag.id !== undefined ? tag.id : i);
+          tags.appendChild(node('span', 'project-tag', t[key] || tag.text || tag));
         });
         body.appendChild(tags);
       }
@@ -491,8 +497,8 @@
     container.replaceChildren();
     pubs.forEach(function (p) {
       var entry = node('div', 'pub-entry reveal');
-      entry.appendChild(node('div', 'pub-meta', (p.year || '') + (p.venue ? ' · ' + p.venue : '')));
-      entry.appendChild(node('h3', '', p.title || ''));
+      entry.appendChild(node('div', 'pub-meta', (p.year || '') + (p.venue ? ' · ' + (t['publications.' + p.id + '.venue'] || p.venue) : '')));
+      entry.appendChild(node('h3', '', t['publications.' + p.id + '.title'] || p.title || ''));
       if (p.authors) entry.appendChild(node('p', 'pub-authors', p.authors));
       var link = externalLink(p.url, 'text-link', (t['publications.view'] || 'Ver') + ' ↗');
       if (link) {
@@ -521,7 +527,7 @@
       group.appendChild(node('h3', '', title));
       var list = node('ul', className);
       items.forEach(function (item, i) {
-        list.appendChild(node('li', '', t[prefix + i] || item));
+        list.appendChild(node('li', '', t[prefix + (item.id !== undefined ? item.id : i)] || item.text || item));
       });
       group.appendChild(list);
       container.appendChild(group);
@@ -589,8 +595,12 @@
   }
 
   function init() {
-    currentLang = detectLang();
-    loadTranslations(currentLang).then(function (t) {
+    Promise.all([getJson('data/site.json').then(useSiteData).catch(function(e) { console.warn('Usando cópia de segurança:', e); }), getJson('locales/translation-state.json').then(function(state) { translationState = state; }).catch(function() {})]).then(function() {
+      SUPPORTED = (config.languages.active || ['pt']).filter(function(lang) { return ['pt','en','es'].indexOf(lang) >= 0; });
+      if (!SUPPORTED.length) SUPPORTED = ['pt'];
+      currentLang = detectLang();
+      return loadTranslations(currentLang);
+    }).then(function (t) {
       translations = t;
       addRevealClass();
       applyTranslations(t);
