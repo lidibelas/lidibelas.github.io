@@ -729,9 +729,9 @@ body {
 .records-grid:has(> .record-card:only-child) .record-card {
   grid-column: auto; margin: 0;
 }
-.record-image-wrap { background: var(--paper-warm); aspect-ratio: 4 / 3; }
-.record-image-wrap a { height: 100%; }
-.record-img { aspect-ratio: 4 / 3; height: 100%; object-fit: contain; }
+.record-image-wrap { position: relative; display: block; width: 100%; background: var(--paper-warm); aspect-ratio: 4 / 3; }
+.record-image-wrap a { position: absolute; inset: 0; }
+.record-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .timeline-item, .project-card { grid-template-columns: 140px minmax(0, 1fr); }
 .methods-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 768px) {
