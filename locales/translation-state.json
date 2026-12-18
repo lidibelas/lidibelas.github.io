@@ -1,0 +1,614 @@
+{
+  "en": {
+    "meta.title": {
+      "source": "Lídia Belas — Pesquisadora · Antropologia Digital, Gênero e Culturas Digitais",
+      "translation": "Lídia Belas — Researcher · Digital Anthropology, Gender and Digital Cultures"
+    },
+    "meta.description": {
+      "source": "Lídia Belas — graduanda em Ciências Sociais/UFBA, bolsista PIBIC no LABHDUFBA. Pesquisa misoginia online, jogos digitais, gênero e tecnologia.",
+      "translation": "Lídia Belas — undergraduate student in Social Sciences/UFBA, PIBIC scholarship holder at LABHDUFBA. Research online misogyny, digital games, gender and technology."
+    },
+    "skipToContent": {
+      "source": "Pular para o conteúdo",
+      "translation": "Skip to content"
+    },
+    "nav.about": {
+      "source": "Sobre",
+      "translation": "About"
+    },
+    "nav.research": {
+      "source": "Pesquisa",
+      "translation": "Research"
+    },
+    "nav.trajectory": {
+      "source": "Trajetória",
+      "translation": "Trajectory"
+    },
+    "nav.records": {
+      "source": "Registros",
+      "translation": "Records"
+    },
+    "nav.projects": {
+      "source": "Projetos",
+      "translation": "Projects"
+    },
+    "nav.publications": {
+      "source": "Produção",
+      "translation": "Production"
+    },
+    "nav.methods": {
+      "source": "Métodos",
+      "translation": "Methods"
+    },
+    "nav.contact": {
+      "source": "Contato",
+      "translation": "Contact"
+    },
+    "hero.eyebrow": {
+      "source": "Antropologia · Gênero · Culturas Digitais",
+      "translation": "Anthropology · Gender · Digital Cultures"
+    },
+    "hero.subtitle": {
+      "source": "Pesquisadora em formação · Humanidades Digitais · UFBA",
+      "translation": "Researcher in training · Digital Humanities · UFBA"
+    },
+    "hero.research": {
+      "source": "Misoginia online em jogos digitais e comunidades de jogadores, a partir de uma abordagem antropológica.",
+      "translation": "Online misogyny in digital games and player communities, from an anthropological approach."
+    },
+    "hero.lattes": {
+      "source": "Lattes",
+      "translation": "Lattes"
+    },
+    "hero.email": {
+      "source": "E-mail",
+      "translation": "Email address"
+    },
+    "about.label": {
+      "source": "Sobre mim",
+      "translation": "About me"
+    },
+    "about.p1": {
+      "source": "Sou graduanda em Ciências Sociais — Antropologia pela Faculdade de Filosofia e Ciências Humanas (FFCH) da Universidade Federal da Bahia (UFBA). Meu interesse pelas Humanidades, porém, começou antes da universidade. Cresci em uma família de professores da área e, principalmente a partir do ensino médio, fui percebendo que era nesse campo que queria construir minha trajetória.",
+      "translation": "I am an undergraduate student in Social Sciences — Anthropology at the Faculty of Philosophy and Human Sciences (FFCH) of the Federal University of Bahia (UFBA). My interest in the Humanities, however, began before university. I grew up in a family of teachers in the area and, especially from high school, I realized that it was in this field that I wanted to build my trajectory."
+    },
+    "about.p2": {
+      "source": "Uma experiência especialmente importante nesse percurso foi minha passagem pelo Instituto Federal de Educação, Ciência e Tecnologia da Bahia (IFBA), campus Simões Filho, onde cursei o ensino médio integrado ao curso técnico em Metalurgia. Concluí o ensino médio, mas não o curso técnico, em razão das interrupções provocadas pela pandemia de Covid-19. Ainda assim, considero o período no IFBA uma parte fundamental da minha formação, tanto pelas experiências quanto pelas pessoas e relações que construí ali.",
+      "translation": "An especially important experience in this path was my time at the Federal Institute of Education, Science and Technology of Bahia (IFBA), Simões Filho campus, where I attended high school integrated with the technical course in Metallurgy. I completed high school, but not the technical course, due to the interruptions caused by the Covid-19 pandemic. Still, I consider the period at IFBA a fundamental part of my training, both for the experiences and for the people and relationships I have"
+    },
+    "about.p3": {
+      "source": "Meu interesse atual por jogos e culturas digitais também nasce de uma experiência pessoal. Jogo League of Legends desde 2020, e minha experiência como mulher em um ambiente de jogo competitivo foi marcada por diferentes situações de hostilidade e pela percepção recorrente de que aquele espaço nem sempre me reconhecia como alguém que deveria estar ali. Essas experiências ajudaram a transformar uma vivência cotidiana em uma questão de pesquisa.",
+      "translation": "My current interest in games and digital cultures is also born from a personal experience. League of Legends game since 2020, and my experience as a woman in a competitive gaming environment was marked by different situations of hostility and the recurring perception that that space did not always recognize me as someone who should be there. These experiences helped transform an everyday experience into a research question."
+    },
+    "about.p4": {
+      "source": "É a partir dessas experiências que venho construindo questões sobre gênero, tecnologia, sociabilidade, pertencimento e conflito em ambientes digitais, especialmente em jogos e comunidades de jogadores.",
+      "translation": "It is from these experiences that I have been building questions about gender, technology, sociability, belonging and conflict in digital environments, especially in games and player communities."
+    },
+    "about.affiliationLabel": {
+      "source": "Vínculo institucional",
+      "translation": "Institutional Affiliation"
+    },
+    "research.label": {
+      "source": "Agenda de pesquisa",
+      "translation": "Research agenda"
+    },
+    "research.focus": {
+      "source": "Meu foco principal atualmente é a misoginia online em jogos e comunidades de jogadores, investigada a partir de uma abordagem antropológica que articula pesquisa em ambientes digitais e exploração de corpus.",
+      "translation": "My main focus currently is online misogyny in games and player communities, investigated from an anthropological approach that articulates research in digital environments and corpus exploration."
+    },
+    "trajectory.label": {
+      "source": "Trajetória",
+      "translation": "Trajectory"
+    },
+    "trajectory.pibic2025.title": {
+      "source": "PIBIC — Desinformação em saúde, sociologia digital e polarização política no Brasil",
+      "translation": "PIBIC — Disinformation in health, digital sociology and political polarization in Brazil"
+    },
+    "trajectory.pibic2025.desc": {
+      "source": "Projeto de iniciação científica desenvolvido no contexto do LABHDUFBA.",
+      "translation": "Scientific initiation project developed in the context of LABHDUFBA."
+    },
+    "trajectory.pibic2026.title": {
+      "source": "PIBIC — Recuperação semântica e organização de corpus multimodal para arquitetura aplicada às Ciências Sociais",
+      "translation": "PIBIC — Semantic recovery and organization of multimodal corpus for architecture applied to the Social Sciences"
+    },
+    "trajectory.pibic2026.desc": {
+      "source": "Projeto de iniciação científica desenvolvido no contexto do LABHDUFBA.",
+      "translation": "Scientific initiation project developed in the context of LABHDUFBA."
+    },
+    "records.label": {
+      "source": "Em espaços acadêmicos",
+      "translation": "In academic spaces"
+    },
+    "projects.label": {
+      "source": "Projetos",
+      "translation": "Projects"
+    },
+    "projects.desinformacao-saude.title": {
+      "source": "Ecossistemas multiplataformas e ataques a integridade da informação em saúde: os movimentos antivacina no Brasil",
+      "translation": "Multi-platform ecosystems and attacks on the integrity of health information: the anti-vaccine movements in Brazil"
+    },
+    "projects.desinformacao-saude.desc": {
+      "source": "Projeto de iniciação científica sobre desinformação em saúde, sociologia digital e polarização política, desenvolvido no LABHDUFBA, em parceria com o Instituto de Saúde Coletiva",
+      "translation": "Scientific initiation project on health disinformation, digital sociology and political polarization, developed at LABHDUFBA, in partnership with the Institute of Collective Health"
+    },
+    "publications.label": {
+      "source": "Produção acadêmica",
+      "translation": "Academic Production"
+    },
+    "publications.view": {
+      "source": "Ver publicação",
+      "translation": "View Publication"
+    },
+    "methods.label": {
+      "source": "Métodos & ferramentas",
+      "translation": "Methods and tools"
+    },
+    "methods.approaches": {
+      "source": "Métodos e abordagens",
+      "translation": "Methods and Approaches"
+    },
+    "methods.tools": {
+      "source": "Ferramentas",
+      "translation": "Tools"
+    },
+    "contact.label": {
+      "source": "Contato",
+      "translation": "Contact"
+    },
+    "contact.intro": {
+      "source": "Para colaborações, orientação acadêmica ou conversas sobre pesquisa:",
+      "translation": "For collaborations, academic mentoring, or research conversations:"
+    },
+    "footer.backTop": {
+      "source": "↑ topo",
+      "translation": "Top"
+    },
+    "hero.tagline": {
+      "source": "Aprender, pesquisar e compartilhar",
+      "translation": "Learn, search and share"
+    },
+    "research.keywords.0": {
+      "source": "Misoginia online",
+      "translation": "Online Misogyny"
+    },
+    "research.keywords.1": {
+      "source": "Jogos digitais",
+      "translation": "Digital games"
+    },
+    "research.keywords.2": {
+      "source": "Gênero e tecnologia",
+      "translation": "Gender and technology"
+    },
+    "research.keywords.3": {
+      "source": "Antropologia Digital",
+      "translation": "Digital Anthropology"
+    },
+    "research.keywords.4": {
+      "source": "Culturas e comunidades digitais",
+      "translation": "Digital cultures and communities"
+    },
+    "research.keywords.5": {
+      "source": "Sociabilidade online",
+      "translation": "Online sociability"
+    },
+    "projects.desinformacao-saude.tags.0": {
+      "source": "PIBIC",
+      "translation": "PIBIC"
+    },
+    "projects.desinformacao-saude.tags.1": {
+      "source": "Desinformação",
+      "translation": "Disinformation"
+    },
+    "projects.desinformacao-saude.tags.2": {
+      "source": "Sociologia digital",
+      "translation": "Digital sociology"
+    },
+    "projects.desinformacao-saude.tags.3": {
+      "source": "LABHDUFBA",
+      "translation": "LABHDUFBA"
+    },
+    "methods.list.0": {
+      "source": "Métodos digitais",
+      "translation": "Digital methods"
+    },
+    "methods.list.1": {
+      "source": "Revisão bibliográfica",
+      "translation": "Literature review"
+    },
+    "methods.list.2": {
+      "source": "Pesquisa em ambientes e plataformas digitais",
+      "translation": "Research in digital environments and platforms"
+    },
+    "methods.list.3": {
+      "source": "Exploração e organização de corpus/dados digitais",
+      "translation": "Exploration and organization of digital corpus/data"
+    },
+    "methods.list.4": {
+      "source": "Abordagem antropológica",
+      "translation": "Anthropological approach"
+    },
+    "tools.list.0": {
+      "source": "Elasticsearch",
+      "translation": "ElasticSearch"
+    },
+    "tools.list.1": {
+      "source": "Zotero",
+      "translation": "Zotero"
+    },
+    "tools.list.2": {
+      "source": "ATLAS.ti",
+      "translation": "ATLAS.ti"
+    },
+    "tools.list.3": {
+      "source": "Google Docs",
+      "translation": "Google Docs"
+    },
+    "tools.list.4": {
+      "source": "Git/GitHub",
+      "translation": "Git/GitHub"
+    },
+    "records.0.title": {
+      "source": "2ª Semana de Humanidades Digitais da UFBA",
+      "translation": "2nd UFBA Digital Humanities Week"
+    },
+    "records.0.context": {
+      "source": "Laboratório de Humanidades Digitais da UFBA",
+      "translation": "UFBA Digital Humanities Laboratory"
+    },
+    "records.0.caption": {
+      "source": "Encerramento da 2ª Semana de Humanidades Digitais da UFBA, evento do qual participei também na organização.",
+      "translation": "Closing of the 2nd UFBA Digital Humanities Week, an event in which I also participated in the organization."
+    },
+    "records.0.alt": {
+      "source": "Lídia Belas participando da 2ª Semana de Humanidades Digitais da UFBA, evento que ajudou a organizar",
+      "translation": "Lídia Belas participating in the 2nd UFBA Digital Humanities Week, an event she helped organize"
+    },
+    "records.1.title": {
+      "source": "Apresentação no Congresso UFBA",
+      "translation": "Presentation at the UFBA Congress"
+    },
+    "records.1.context": {
+      "source": "Universidade Federal da Bahia",
+      "translation": "Federal University of Bahia"
+    },
+    "records.1.caption": {
+      "source": "Eu e Ludmmilla Gonçalves na apresentação oral do trabalho “Mas você é Índio mesmo?”, durante o congresso UFBA.",
+      "translation": "Ludmmilla Gonçalves and I in the oral presentation of the work \"But are you really an Indian?\", during the UFBA congress."
+    },
+    "records.1.alt": {
+      "source": "Lídia Belas e Ludmilla Gonçalves durante apresentação no congresso UFBA",
+      "translation": "Lídia Belas and Ludmilla Gonçalves during a presentation at the UFBA congress"
+    },
+    "affiliations.0.role": {
+      "source": "Graduanda em Ciências Sociais — Antropologia",
+      "translation": "Undergraduate student in Social Sciences — Anthropology"
+    },
+    "affiliations.0.lab": {
+      "source": "Faculdade de Filosofia e Ciências Humanas · UFBA",
+      "translation": "Faculty of Philosophy and Human Sciences · UFBA"
+    },
+    "affiliations.0.period": {
+      "source": "2023 — atual",
+      "translation": "2023 — present"
+    },
+    "affiliations.1.role": {
+      "source": "Bolsista pesquisadora",
+      "translation": "Research fellow"
+    },
+    "affiliations.1.lab": {
+      "source": "Laboratório de Humanidades Digitais da UFBA",
+      "translation": "Digital Humanities Laboratory at UFBA"
+    },
+    "affiliations.1.period": {
+      "source": "2025 — atual",
+      "translation": "2025 — present"
+    }
+  },
+  "es": {
+    "meta.title": {
+      "source": "Lídia Belas — Pesquisadora · Antropologia Digital, Gênero e Culturas Digitais",
+      "translation": "Lídia Belas — Investigadora · Antropología Digital, Género y Culturas Digitales"
+    },
+    "meta.description": {
+      "source": "Lídia Belas — graduanda em Ciências Sociais/UFBA, bolsista PIBIC no LABHDUFBA. Pesquisa misoginia online, jogos digitais, gênero e tecnologia.",
+      "translation": "Lídia Belas — estudiante de pregrado en Ciencias Sociales/UFBA, becaria PIBIC en LABHDUFBA. Investiga sobre misoginia en línea, juegos digitales, género y tecnología."
+    },
+    "skipToContent": {
+      "source": "Pular para o conteúdo",
+      "translation": "Saltar al contenido"
+    },
+    "nav.about": {
+      "source": "Sobre",
+      "translation": "Sobre"
+    },
+    "nav.research": {
+      "source": "Pesquisa",
+      "translation": "Búsqueda"
+    },
+    "nav.trajectory": {
+      "source": "Trajetória",
+      "translation": "Trayectoria"
+    },
+    "nav.records": {
+      "source": "Registros",
+      "translation": "Registros"
+    },
+    "nav.projects": {
+      "source": "Projetos",
+      "translation": "Proyectos"
+    },
+    "nav.publications": {
+      "source": "Produção",
+      "translation": "Producción"
+    },
+    "nav.methods": {
+      "source": "Métodos",
+      "translation": "Métodos"
+    },
+    "nav.contact": {
+      "source": "Contato",
+      "translation": "Contacto"
+    },
+    "hero.eyebrow": {
+      "source": "Antropologia · Gênero · Culturas Digitais",
+      "translation": "Antropología · Género · Culturas digitales"
+    },
+    "hero.subtitle": {
+      "source": "Pesquisadora em formação · Humanidades Digitais · UFBA",
+      "translation": "Investigadora en formación · Humanidades Digitales · UFBA"
+    },
+    "hero.research": {
+      "source": "Misoginia online em jogos digitais e comunidades de jogadores, a partir de uma abordagem antropológica.",
+      "translation": "La misoginia online en los juegos digitales y las comunidades de jugadores, desde un enfoque antropológico."
+    },
+    "hero.lattes": {
+      "source": "Lattes",
+      "translation": "Lattes"
+    },
+    "hero.email": {
+      "source": "E-mail",
+      "translation": "Correo electrónico"
+    },
+    "about.label": {
+      "source": "Sobre mim",
+      "translation": "Sobre mí"
+    },
+    "about.p1": {
+      "source": "Sou graduanda em Ciências Sociais — Antropologia pela Faculdade de Filosofia e Ciências Humanas (FFCH) da Universidade Federal da Bahia (UFBA). Meu interesse pelas Humanidades, porém, começou antes da universidade. Cresci em uma família de professores da área e, principalmente a partir do ensino médio, fui percebendo que era nesse campo que queria construir minha trajetória.",
+      "translation": "Soy estudiante de pregrado en Ciencias Sociales — Antropología en la Facultad de Filosofía y Ciencias Humanas (FFCH) de la Universidad Federal de Bahía (UFBA). Mi interés por las Humanidades, sin embargo, comenzó antes de la universidad. Crecí en una familia de profesores de la zona y, sobre todo desde el instituto, me di cuenta de que era en este campo donde quería construir mi trayectoria."
+    },
+    "about.p2": {
+      "source": "Uma experiência especialmente importante nesse percurso foi minha passagem pelo Instituto Federal de Educação, Ciência e Tecnologia da Bahia (IFBA), campus Simões Filho, onde cursei o ensino médio integrado ao curso técnico em Metalurgia. Concluí o ensino médio, mas não o curso técnico, em razão das interrupções provocadas pela pandemia de Covid-19. Ainda assim, considero o período no IFBA uma parte fundamental da minha formação, tanto pelas experiências quanto pelas pessoas e relações que construí ali.",
+      "translation": "Una experiencia especialmente importante en este camino fue mi paso por el Instituto Federal de Educación, Ciencia y Tecnología de Bahía (IFBA), campus Simões Filho, donde asistí a la escuela secundaria integrada con el curso técnico en Metalurgia. Completé el bachillerato, pero no el curso técnico, debido a las interrupciones causadas por la pandemia de Covid-19. Aún así, considero el periodo en IFBA una parte fundamental de mi formación, tanto por las experiencias como por las personas y relaciones que tengo"
+    },
+    "about.p3": {
+      "source": "Meu interesse atual por jogos e culturas digitais também nasce de uma experiência pessoal. Jogo League of Legends desde 2020, e minha experiência como mulher em um ambiente de jogo competitivo foi marcada por diferentes situações de hostilidade e pela percepção recorrente de que aquele espaço nem sempre me reconhecia como alguém que deveria estar ali. Essas experiências ajudaram a transformar uma vivência cotidiana em uma questão de pesquisa.",
+      "translation": "Mi interés actual por los juegos y las culturas digitales también nace de una experiencia personal. League of Legends desde 2020, y mi experiencia como mujer en un entorno de juego competitivo estuvo marcada por diferentes situaciones de hostilidad y la percepción recurrente de que ese espacio no siempre me reconocía como alguien que debería estar allí. Estas experiencias ayudaron a transformar una experiencia cotidiana en una pregunta de investigación."
+    },
+    "about.p4": {
+      "source": "É a partir dessas experiências que venho construindo questões sobre gênero, tecnologia, sociabilidade, pertencimento e conflito em ambientes digitais, especialmente em jogos e comunidades de jogadores.",
+      "translation": "Es a partir de estas experiencias que he estado construyendo preguntas sobre género, tecnología, sociabilidad, pertenencia y conflicto en entornos digitales, especialmente en juegos y comunidades de jugadores."
+    },
+    "about.affiliationLabel": {
+      "source": "Vínculo institucional",
+      "translation": "Vínculo institucional"
+    },
+    "research.label": {
+      "source": "Agenda de pesquisa",
+      "translation": "Agenda de investigación"
+    },
+    "research.focus": {
+      "source": "Meu foco principal atualmente é a misoginia online em jogos e comunidades de jogadores, investigada a partir de uma abordagem antropológica que articula pesquisa em ambientes digitais e exploração de corpus.",
+      "translation": "Actualmente mi foco principal es la misoginia online en juegos y comunidades de jugadores, investigada desde un enfoque antropológico que articula la investigación en entornos digitales y la exploración de corpus."
+    },
+    "trajectory.label": {
+      "source": "Trajetória",
+      "translation": "Trayectoria"
+    },
+    "trajectory.pibic2025.title": {
+      "source": "PIBIC — Desinformação em saúde, sociologia digital e polarização política no Brasil",
+      "translation": "PIBIC — Desinformación en salud, sociología digital y polarización política en Brasil"
+    },
+    "trajectory.pibic2025.desc": {
+      "source": "Projeto de iniciação científica desenvolvido no contexto do LABHDUFBA.",
+      "translation": "Proyecto de iniciación científica desarrollado en el contexto de LABHDUFBA."
+    },
+    "trajectory.pibic2026.title": {
+      "source": "PIBIC — Recuperação semântica e organização de corpus multimodal para arquitetura aplicada às Ciências Sociais",
+      "translation": "PIBIC — Recuperación semántica y organización de corpus multimodal para la arquitectura aplicada a las Ciencias Sociales"
+    },
+    "trajectory.pibic2026.desc": {
+      "source": "Projeto de iniciação científica desenvolvido no contexto do LABHDUFBA.",
+      "translation": "Proyecto de iniciación científica desarrollado en el contexto de LABHDUFBA."
+    },
+    "records.label": {
+      "source": "Em espaços acadêmicos",
+      "translation": "En espacios académicos"
+    },
+    "projects.label": {
+      "source": "Projetos",
+      "translation": "Proyectos"
+    },
+    "projects.desinformacao-saude.title": {
+      "source": "Ecossistemas multiplataformas e ataques a integridade da informação em saúde: os movimentos antivacina no Brasil",
+      "translation": "Ecosistemas multiplataforma y ataques a la integridad de la información sanitaria: los movimientos antivacunas en Brasil"
+    },
+    "projects.desinformacao-saude.desc": {
+      "source": "Projeto de iniciação científica sobre desinformação em saúde, sociologia digital e polarização política, desenvolvido no LABHDUFBA, em parceria com o Instituto de Saúde Coletiva",
+      "translation": "Proyecto de iniciación científica sobre desinformación en salud, sociología digital y polarización política, desarrollado en LABHDUFBA, en alianza con el Instituto de Salud Colectiva"
+    },
+    "publications.label": {
+      "source": "Produção acadêmica",
+      "translation": "Producción académica"
+    },
+    "publications.view": {
+      "source": "Ver publicação",
+      "translation": "Ver publicación"
+    },
+    "methods.label": {
+      "source": "Métodos & ferramentas",
+      "translation": "Métodos y herramientas"
+    },
+    "methods.approaches": {
+      "source": "Métodos e abordagens",
+      "translation": "Métodos y enfoques"
+    },
+    "methods.tools": {
+      "source": "Ferramentas",
+      "translation": "Herramientas"
+    },
+    "contact.label": {
+      "source": "Contato",
+      "translation": "Contacto"
+    },
+    "contact.intro": {
+      "source": "Para colaborações, orientação acadêmica ou conversas sobre pesquisa:",
+      "translation": "Para colaboraciones, tutoría académica o conversaciones de investigación:"
+    },
+    "footer.backTop": {
+      "source": "↑ topo",
+      "translation": "↑ arriba"
+    },
+    "hero.tagline": {
+      "source": "Aprender, pesquisar e compartilhar",
+      "translation": "Aprende, busca y comparte"
+    },
+    "research.keywords.0": {
+      "source": "Misoginia online",
+      "translation": "Misoginia online"
+    },
+    "research.keywords.1": {
+      "source": "Jogos digitais",
+      "translation": "Juegos digitales"
+    },
+    "research.keywords.2": {
+      "source": "Gênero e tecnologia",
+      "translation": "Género y tecnología"
+    },
+    "research.keywords.3": {
+      "source": "Antropologia Digital",
+      "translation": "Antropología Digital"
+    },
+    "research.keywords.4": {
+      "source": "Culturas e comunidades digitais",
+      "translation": "Culturas y comunidades digitales"
+    },
+    "research.keywords.5": {
+      "source": "Sociabilidade online",
+      "translation": "Sociabilidad online"
+    },
+    "projects.desinformacao-saude.tags.0": {
+      "source": "PIBIC",
+      "translation": "PIBIC"
+    },
+    "projects.desinformacao-saude.tags.1": {
+      "source": "Desinformação",
+      "translation": "Desinformación"
+    },
+    "projects.desinformacao-saude.tags.2": {
+      "source": "Sociologia digital",
+      "translation": "Sociología digital"
+    },
+    "projects.desinformacao-saude.tags.3": {
+      "source": "LABHDUFBA",
+      "translation": "LABHDUFBA"
+    },
+    "methods.list.0": {
+      "source": "Métodos digitais",
+      "translation": "Métodos digitales"
+    },
+    "methods.list.1": {
+      "source": "Revisão bibliográfica",
+      "translation": "Revisión literaria"
+    },
+    "methods.list.2": {
+      "source": "Pesquisa em ambientes e plataformas digitais",
+      "translation": "Investigación en entornos y plataformas digitales"
+    },
+    "methods.list.3": {
+      "source": "Exploração e organização de corpus/dados digitais",
+      "translation": "Exploración y organización de corpus/datos digitales"
+    },
+    "methods.list.4": {
+      "source": "Abordagem antropológica",
+      "translation": "Enfoque antropológico"
+    },
+    "tools.list.0": {
+      "source": "Elasticsearch",
+      "translation": "Elasticsearch"
+    },
+    "tools.list.1": {
+      "source": "Zotero",
+      "translation": "Zotero"
+    },
+    "tools.list.2": {
+      "source": "ATLAS.ti",
+      "translation": "ATLAS.ti"
+    },
+    "tools.list.3": {
+      "source": "Google Docs",
+      "translation": "Google Docs"
+    },
+    "tools.list.4": {
+      "source": "Git/GitHub",
+      "translation": "Git/GitHub"
+    },
+    "records.0.title": {
+      "source": "2ª Semana de Humanidades Digitais da UFBA",
+      "translation": "2ª Semana de Humanidades Digitales de la UFBA"
+    },
+    "records.0.context": {
+      "source": "Laboratório de Humanidades Digitais da UFBA",
+      "translation": "Laboratorio de Humanidades Digitales de la UFBA"
+    },
+    "records.0.caption": {
+      "source": "Encerramento da 2ª Semana de Humanidades Digitais da UFBA, evento do qual participei também na organização.",
+      "translation": "Clausura de la 2ª Semana de Humanidades Digitales de la UFBA, evento en el que también participé en la organización."
+    },
+    "records.0.alt": {
+      "source": "Lídia Belas participando da 2ª Semana de Humanidades Digitais da UFBA, evento que ajudou a organizar",
+      "translation": "Lídia Belas participa en la 2ª Semana de Humanidades Digitales de la UFBA, evento que ayudó a organizar"
+    },
+    "records.1.title": {
+      "source": "Apresentação no Congresso UFBA",
+      "translation": "Presentación en el Congreso de la UFBA"
+    },
+    "records.1.context": {
+      "source": "Universidade Federal da Bahia",
+      "translation": "Universidad Federal de Bahía"
+    },
+    "records.1.caption": {
+      "source": "Eu e Ludmmilla Gonçalves na apresentação oral do trabalho “Mas você é Índio mesmo?”, durante o congresso UFBA.",
+      "translation": "Ludmmilla Gonçalves y yo en la presentación oral de la obra “¿Pero realmente eres indio?”, durante el congreso de la UFBA."
+    },
+    "records.1.alt": {
+      "source": "Lídia Belas e Ludmilla Gonçalves durante apresentação no congresso UFBA",
+      "translation": "Lídia Belas y Ludmilla Gonçalves durante una presentación en el congreso de la UFBA"
+    },
+    "affiliations.0.role": {
+      "source": "Graduanda em Ciências Sociais — Antropologia",
+      "translation": "Estudiante de grado en Ciencias Sociales — Antropología"
+    },
+    "affiliations.0.lab": {
+      "source": "Faculdade de Filosofia e Ciências Humanas · UFBA",
+      "translation": "Facultad de Filosofía y Ciencias Humanas · UFBA"
+    },
+    "affiliations.0.period": {
+      "source": "2023 — atual",
+      "translation": "2023 — actualidad"
+    },
+    "affiliations.1.role": {
+      "source": "Bolsista pesquisadora",
+      "translation": "Investigadora becaria"
+    },
+    "affiliations.1.lab": {
+      "source": "Laboratório de Humanidades Digitais da UFBA",
+      "translation": "Laboratorio de Humanidades Digitales de la UFBA"
+    },
+    "affiliations.1.period": {
+      "source": "2025 — atual",
+      "translation": "2025 — actualidad"
+    }
+  }
+}
