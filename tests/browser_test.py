@@ -31,7 +31,7 @@ def dimensions(page,selector):
 
 try:
     with sync_playwright() as pw:
-        chromium=pw.chromium.launch()
+        chromium=pw.chromium.launch(channel="chrome",headless=True)
         for width in [1366,390,320]:
             page=chromium.new_page(viewport={"width":width,"height":850},reduced_motion="reduce")
             page.route("https://fonts.googleapis.com/**",lambda r:r.fulfill(status=200,body="",content_type="text/css"))
