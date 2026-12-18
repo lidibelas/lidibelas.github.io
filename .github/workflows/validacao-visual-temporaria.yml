@@ -61,7 +61,10 @@ jobs:
               return context,page,errors
 
           def wait_loaded(page, lang):
-              page.wait_for_function("(lang) => document.documentElement.lang === lang && document.querySelectorAll('#hero-photo img').length === 1 && document.querySelectorAll('.about-photo-img').length === 4 && document.querySelectorAll('.aff-logo').length === 2 && document.querySelectorAll('.record-img').length === 2",arg=lang)
+              page.locator(f'html[lang="{lang}"]').wait_for(state='attached')
+              for selector,count in [('#hero-photo img',1),('.about-photo-img',4),('.aff-logo',2),('.record-img',2)]:
+                  page.locator(selector).nth(count-1).wait_for(state='attached')
+                  assert page.locator(selector).count()==count
               page.evaluate("async () => {for (const image of document.images) {image.loading='eager'; try {await image.decode()} catch {}}}")
               page.evaluate('document.fonts.ready')
               page.wait_for_timeout(100)
@@ -115,7 +118,7 @@ jobs:
               wait_loaded(page,'pt-BR')
               for code,expected in [('en','en'),('es','es'),('pt','pt-BR')]:
                   page.locator(f'.lang-btn[data-lang="{code}"]').click()
-                  page.wait_for_function("lang=>document.documentElement.lang===lang",arg=expected)
+                  page.locator(f'html[lang="{expected}"]').wait_for(state='attached')
                   wait_loaded(page,expected)
                   assert page.evaluate("localStorage.getItem('lang')")==code
               assert not errors and not page.evaluate('window.__violations')
@@ -155,7 +158,7 @@ jobs:
               assert not any('/locales/' in u and not u.endswith('/locales/pt.json') for u in requested)
               page.route('**/locales/en.json',lambda route:route.fulfill(status=404,body=''))
               page.locator('.lang-btn[data-lang="en"]').click()
-              page.wait_for_function("document.documentElement.lang==='en'")
+              page.locator('html[lang="en"]').wait_for(state='attached')
               assert page.locator('[data-i18n="hero.subtitle"]').inner_text()==actual['hero.subtitle']
               assert not errors
               print('OK idioma inválido é ignorado e falha de tradução usa português',flush=True)
