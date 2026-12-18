@@ -1,188 +1,134 @@
 #!/usr/bin/env python3
-"""
-translate_locales.py — Traduz automaticamente locales/pt.json para en.json e es.json
-
-Como funciona:
-  1. Le locales/pt.json (idioma fonte)
-  2. Le locales/en.json e locales/es.json (idiomas alvo, se existirem)
-  3. Para cada chave em pt.json:
-     - Se o alvo JA tem a chave com conteudo nao-vazio -> MANTÉM (nao sobrescreve traducao manual)
-     - Se o alvo NAO tem a chave ou esta vazia -> traduz automaticamente PT->alvo
-  4. Escreve en.json e es.json com 2 espacos de indentacao (mesmo formato do pt.json)
-
-API de traducao:
-  Usa MyMemory API (gratuita, sem API key)
-  - Limite: ~5000 chars/dia por IP (suficiente para este site)
-  - Sem custo, sem cadastro, sem dependencias externas
-  - Fallback: se a API falhar, mantém o valor existente ou usa o texto em PT
-
-Uso:
-  python3 scripts/translate_locales.py           # traduz tudo que falta
-  python3 scripts/translate_locales.py --force    # traduz tudo (sobrescreve manual)
-  python3 scripts/translate_locales.py --dry-run  # mostra o que faria sem escrever
-
-No GitHub Actions:
-  Roda automaticamente quando locales/pt.json e alterado
-  (ver .github/workflows/translate-locales.yml)
-"""
-
-import json
-import sys
-import os
-import time
-import urllib.request
-import urllib.parse
+"""Atualiza apenas textos novos ou alterados do site; jamais trunca um texto."""
 import argparse
+import html
+import json
 import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from site_data import ROOT, load_site, validate, no_duplicates
 
-# --- Config ---
-LOCALES_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'locales')
-SOURCE_LANG = 'pt'
-TARGET_LANGS = ['en', 'es']
+LOCALES = ROOT / "locales"
+MYMEMORY_URL = "https://api.mymemory.translated.net/get"
+TARGETS = ("en", "es")
 
-# MyMemory API (gratuita, sem API key)
-# Limite de 5000 chars/dia por IP e 500 chars por requisicao
-MYMEMORY_URL = 'https://api.mymemory.translated.net/get'
+def chunks(text, limit=450):
+    """Divide em fronteiras de palavras, respeitando os bytes UTF-8 da API.
+    Palavras excepcionalmente longas também são divididas sem perder caracteres.
+    """
+    rest = text
+    while len(rest.encode("utf-8")) > limit:
+        n = 1
+        while n < len(rest) and len(rest[:n+1].encode("utf-8")) <= limit:
+            n += 1
+        space = rest.rfind(" ", 0, n+1)
+        if space > n // 2:
+            n = space
+        yield rest[:n]
+        rest = rest[n:].lstrip(" ")
+    if rest:
+        yield rest
 
-
-def translate_mymemory(text, source='pt', target='en'):
-    """Traduz usando MyMemory API (gratuita, sem API key)."""
-    if not text or not text.strip():
-        return text
-    # Pula textos que sao so simbolos, numeros, URLs ou marcadores
-    if re.match(r'^[\s\d\W]+$', text):
-        return text
-    # MyMemory tem limite de 500 chars por requisicao — trunca se necessario
-    # (mas registra aviso)
-    if len(text) > 500:
-        text = text[:500]
-
+def request_translation(text, target):
+    query = urllib.parse.urlencode({"q": text, "langpair": f"pt|{target}"})
     try:
-        params = urllib.parse.urlencode({
-            'q': text,
-            'langpair': '{}|{}'.format(source, target)
-        })
-        url = MYMEMORY_URL + '?' + params
-        req = urllib.request.Request(url, headers={
-            'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36'
-        })
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            data = json.loads(resp.read().decode('utf-8'))
-        if data.get('responseStatus') == 200:
-            result = data.get('responseData', {}).get('translatedText', '')
-            if not isinstance(result, str):
-                return None
-            result = result.strip()
-            # A tradução é texto não confiável; o site a renderiza literalmente.
-            return result if result and len(result) <= 10000 else None
-        return None
-    except Exception as e:
-        print('  MyMemory falhou: {}'.format(type(e).__name__), file=sys.stderr)
-        return None
-
-
-def translate(text, source='pt', target='en'):
-    """Traduz texto de source para target usando MyMemory."""
-    result = translate_mymemory(text, source, target)
-    if result and result.strip():
+        request = urllib.request.Request(f"{MYMEMORY_URL}?{query}", headers={"User-Agent": "LidiaBelas-Site/1.0"})
+        with urllib.request.urlopen(request, timeout=15) as response:
+            data = json.loads(response.read(65536).decode("utf-8"))
+        if data.get("responseStatus") not in (200, "200"):
+            return None
+        result = data.get("responseData", {}).get("translatedText")
+        if not isinstance(result, str) or not result.strip() or len(result) > 10000:
+            return None
+        result = html.unescape(result.strip())
+        if re.search(r"MYMEMORY WARNING|QUERY LENGTH LIMIT|PLEASE SELECT TWO DISTINCT LANGUAGES", result, re.I):
+            return None
         return result
-    # Se falhou, mantém o texto original (melhor que vazio)
-    print('  Falha na tradução — mantendo texto em PT.', file=sys.stderr)
-    return text
+    except Exception as exc:
+        print(f"MyMemory indisponível: {type(exc).__name__}", file=sys.stderr)
+        return None
+    finally:
+        time.sleep(1)
 
+def translate(text, target):
+    if not text.strip() or re.fullmatch(r"[\s\d\W]+", text):
+        return text
+    results = []
+    for part in chunks(text):
+        translated = request_translation(part, target)
+        if translated is None:
+            return None
+        results.append(translated)
+    return " ".join(results)
 
-def load_json(filepath):
-    """Carrega JSON com tratamento de erro."""
+def load_json(path):
     try:
-        with open(filepath, 'r', encoding='utf-8') as f:
-            data = json.load(f)
-            if not isinstance(data, dict):
-                print('  Arquivo de traduções deve conter um objeto JSON.', file=sys.stderr)
-                return {}
-            return {key: value for key, value in data.items() if isinstance(value, str)}
+        return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=no_duplicates)
     except FileNotFoundError:
         return {}
-    except json.JSONDecodeError as e:
-        print('  Erro ao ler {}: {}'.format(filepath, e), file=sys.stderr)
-        return {}
 
+def write_json(path, value):
+    rendered = json.dumps(value, ensure_ascii=False, indent=2) + "\n"
+    if not path.exists() or path.read_text(encoding="utf-8") != rendered:
+        temp = path.with_suffix(".tmp")
+        temp.write_text(rendered, encoding="utf-8")
+        temp.replace(path)
 
-def save_json(filepath, data):
-    """Salva JSON com indentacao de 2 espacos e preserva ordem das chaves."""
-    with open(filepath, 'w', encoding='utf-8') as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-        f.write('\n')
-
+def update(source, target, old, lang, translator=translate, force=False):
+    result, state, pending = {}, {}, []
+    for key, original in source.items():
+        existing = target.get(key)
+        previous = old.get(key, {})
+        manual = isinstance(existing, str) and bool(existing.strip()) and previous.get("translation") != existing
+        same = isinstance(existing, str) and (existing == "" and original == "" or bool(existing.strip())) and previous.get("source") == original
+        if not original.strip():
+            value = original
+        elif not force and (manual or same):
+            value = existing
+        else:
+            value = translator(original, lang)
+        if value is not None:
+            result[key] = value
+            state[key] = {"source": original, "translation": value}
+        else:
+            # Mantém os valores antigos no arquivo, sem os marcar como atuais.
+            # O site exibe a nova versão em português até a próxima tentativa.
+            if isinstance(existing, str):
+                result[key] = existing
+                if isinstance(previous, dict) and previous.get("translation") == existing:
+                    state[key] = previous
+            pending.append(key)
+    return result, state, pending
 
 def main():
-    parser = argparse.ArgumentParser(description='Traduz pt.json para en.json e es.json automaticamente')
-    parser.add_argument('--force', action='store_true', help='Sobrescreve traducoes manuais existentes')
-    parser.add_argument('--dry-run', action='store_true', help='Mostra o que faria sem escrever arquivos')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--force", action="store_true", help="Retraduz inclusive traduções manuais")
+    parser.add_argument("--dry-run", action="store_true", help="Simula sem consultar API ou gravar")
     args = parser.parse_args()
-
-    pt_path = os.path.join(LOCALES_DIR, '{}.json'.format(SOURCE_LANG))
-    pt_data = load_json(pt_path)
-
-    if not pt_data:
-        print('Nao foi possivel ler {}'.format(pt_path), file=sys.stderr)
-        sys.exit(1)
-
-    print('Carregado {} chaves de pt.json'.format(len(pt_data)))
-
-    stats = {}
-    for target_lang in TARGET_LANGS:
-        target_path = os.path.join(LOCALES_DIR, '{}.json'.format(target_lang))
-        target_data = load_json(target_path)
-
-        translated_count = 0
-        kept_count = 0
-        new_data = {}
-
-        for key in pt_data:
-            pt_value = pt_data[key]
-            existing = target_data.get(key, '')
-
-            if existing and existing.strip() and not args.force:
-                # Ja tem traducao manual — manter
-                new_data[key] = existing
-                kept_count += 1
-            else:
-                # Precisa traduzir
-                translated = translate(pt_value, SOURCE_LANG, target_lang)
-                new_data[key] = translated
-                translated_count += 1
-                status = 'NEW' if not existing else 'UPD'
-                print('  [{}] [{}] tradução processada'.format(status, target_lang))
-                # Rate limit: 1s entre requisicoes (MyMemory tem limite agressivo)
-                time.sleep(1)
-
-        # Adicionar chaves que existem no alvo mas nao no PT (extras)
-        for key in target_data:
-            if key not in new_data:
-                new_data[key] = target_data[key]
-
-        stats[target_lang] = {
-            'translated': translated_count,
-            'kept': kept_count,
-            'total': len(new_data)
-        }
-
+    source = validate(load_site())
+    states = load_json(LOCALES / "translation-state.json")
+    if not isinstance(states, dict):
+        raise ValueError("Estado de traduções inválido")
+    if not args.dry_run:
+        write_json(LOCALES / "pt.json", source)
+    pending_total = 0
+    for lang in TARGETS:
+        path = LOCALES / f"{lang}.json"
+        old = states.get(lang, {})
+        translator = (lambda _text, _lang: None) if args.dry_run else translate
+        values, state, pending = update(source, load_json(path), old, lang, translator, args.force)
+        print(f"{lang.upper()}: {len(source) - len(pending)} atuais; {len(pending)} pendentes")
+        pending_total += len(pending)
         if not args.dry_run:
-            save_json(target_path, new_data)
-            print('{}.json: {} traduzidas, {} mantidas, {} total'.format(
-                target_lang, translated_count, kept_count, len(new_data)))
-        else:
-            print('[DRY-RUN] {}.json: {} seriam traduzidas, {} mantidas'.format(
-                target_lang, translated_count, kept_count))
+            write_json(path, values)
+            states[lang] = state
+    if not args.dry_run:
+        write_json(LOCALES / "translation-state.json", states)
+    if pending_total:
+        print("Atenção: traduções pendentes aparecem em português; a execução posterior pode tentar novamente.")
 
-    print('\nResumo:')
-    for lang, s in stats.items():
-        print('  {}: {} traduzidas, {} mantidas, {} total'.format(
-            lang, s['translated'], s['kept'], s['total']))
-
-    if args.dry_run:
-        print('\nDry-run: nenhum arquivo foi modificado.')
-
-
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
