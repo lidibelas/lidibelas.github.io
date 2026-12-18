@@ -1,0 +1,247 @@
+{
+  "config": {
+    "name": "Lídia Belas",
+    "photo": "images/profile/Profile.jpg",
+    "aboutPhotos": [
+      "images/about/turma_metalurgia.jpg",
+      "images/about/estudando.jpg",
+      "images/about/aniversario.jpg",
+      "images/about/bingo_lidia.jpg"
+    ],
+    "email": "lidiavieirabelas@gmail.com",
+    "lattes": "http://lattes.cnpq.br/5758630474226047",
+    "lattesId": "5758630474226047",
+    "orcid": "https://orcid.org/0009-0008-7211-4492",
+    "github": "https://github.com/lidibelas",
+    "affiliations": [
+      {
+        "role": "Graduanda em Ciências Sociais — Antropologia",
+        "lab": "Faculdade de Filosofia e Ciências Humanas · UFBA",
+        "labShort": "FFCH/UFBA",
+        "period": "2023 — atual",
+        "logo": "images/institutions/logo_1.png",
+        "url": "https://ffch.ufba.br/",
+        "id": "0"
+      },
+      {
+        "role": "Bolsista pesquisadora",
+        "lab": "Laboratório de Humanidades Digitais da UFBA",
+        "labShort": "LABHDUFBA",
+        "period": "2025 — atual",
+        "logo": "images/institutions/logo_2.png",
+        "url": "https://labhdufba.github.io/pt/",
+        "id": "1"
+      }
+    ],
+    "education": {
+      "degree": "Graduanda em Ciências Sociais — Antropologia",
+      "institution": "Faculdade de Filosofia e Ciências Humanas · UFBA",
+      "detail": "Bacharelado em Ciências Sociais — Antropologia",
+      "period": "2023 — atualmente"
+    },
+    "researchAgenda": {
+      "focus": "Misoginia online em jogos digitais e comunidades de jogadores",
+      "approach": "Abordagem antropológica",
+      "keywords": [
+        {
+          "id": "0",
+          "text": "Misoginia online"
+        },
+        {
+          "id": "1",
+          "text": "Jogos digitais"
+        },
+        {
+          "id": "2",
+          "text": "Gênero e tecnologia"
+        },
+        {
+          "id": "3",
+          "text": "Antropologia Digital"
+        },
+        {
+          "id": "4",
+          "text": "Culturas e comunidades digitais"
+        },
+        {
+          "id": "5",
+          "text": "Sociabilidade online"
+        }
+      ]
+    },
+    "languages": {
+      "active": [
+        "pt",
+        "en",
+        "es"
+      ],
+      "default": "pt"
+    },
+    "lattesSync": {
+      "cacheFile": "data/lattes_cache.json"
+    }
+  },
+  "content": {
+    "trajectory": [
+      {
+        "id": "pibic2025",
+        "period": "2025 — 2026",
+        "title": "PIBIC — Desinformação em saúde, sociologia digital e polarização política no Brasil",
+        "institution": "LABHDUFBA · UFBA",
+        "desc": "Projeto de iniciação científica desenvolvido no contexto do LABHDUFBA."
+      },
+      {
+        "id": "pibic2026",
+        "period": "2026 — atual",
+        "title": "PIBIC — Recuperação semântica e organização de corpus multimodal para arquitetura aplicada às Ciências Sociais",
+        "institution": "LABHDUFBA · UFBA",
+        "desc": "Projeto de iniciação científica desenvolvido no contexto do LABHDUFBA."
+      }
+    ],
+    "projects": [
+      {
+        "id": "desinformacao-saude",
+        "period": "2025 — 2026",
+        "title": "Ecossistemas multiplataformas e ataques a integridade da informação em saúde: os movimentos antivacina no Brasil",
+        "desc": "Projeto de iniciação científica sobre desinformação em saúde, sociologia digital e polarização política, desenvolvido no LABHDUFBA, em parceria com o Instituto de Saúde Coletiva",
+        "tags": [
+          {
+            "id": "0",
+            "text": "PIBIC"
+          },
+          {
+            "id": "1",
+            "text": "Desinformação"
+          },
+          {
+            "id": "2",
+            "text": "Sociologia digital"
+          },
+          {
+            "id": "3",
+            "text": "LABHDUFBA"
+          }
+        ]
+      }
+    ],
+    "methods": [
+      {
+        "id": "0",
+        "text": "Métodos digitais"
+      },
+      {
+        "id": "1",
+        "text": "Revisão bibliográfica"
+      },
+      {
+        "id": "2",
+        "text": "Pesquisa em ambientes e plataformas digitais"
+      },
+      {
+        "id": "3",
+        "text": "Exploração e organização de corpus/dados digitais"
+      },
+      {
+        "id": "4",
+        "text": "Abordagem antropológica"
+      }
+    ],
+    "tools": [
+      {
+        "id": "0",
+        "text": "Elasticsearch"
+      },
+      {
+        "id": "1",
+        "text": "Zotero"
+      },
+      {
+        "id": "2",
+        "text": "ATLAS.ti"
+      },
+      {
+        "id": "3",
+        "text": "Google Docs"
+      },
+      {
+        "id": "4",
+        "text": "Git/GitHub"
+      }
+    ],
+    "publications": []
+  },
+  "records": [
+    {
+      "image": "images/records/2_semana_de_humanidades_digitais.jpg",
+      "title": "2ª Semana de Humanidades Digitais da UFBA",
+      "year": "2025",
+      "context": "Laboratório de Humanidades Digitais da UFBA",
+      "caption": "Encerramento da 2ª Semana de Humanidades Digitais da UFBA, evento do qual participei também na organização.",
+      "alt": "Lídia Belas participando da 2ª Semana de Humanidades Digitais da UFBA, evento que ajudou a organizar",
+      "id": "0"
+    },
+    {
+      "image": "images/records/Apresentacao_congresso_ufba_2025.jpg",
+      "title": "Apresentação no Congresso UFBA",
+      "year": "2025",
+      "context": "Universidade Federal da Bahia",
+      "caption": "Eu e Ludmmilla Gonçalves na apresentação oral do trabalho “Mas você é Índio mesmo?”, durante o congresso UFBA.",
+      "alt": "Lídia Belas e Ludmilla Gonçalves durante apresentação no congresso UFBA",
+      "id": "1"
+    }
+  ],
+  "about": {
+    "paragraphs": [
+      {
+        "id": "p1",
+        "text": "Sou graduanda em Ciências Sociais — Antropologia pela Faculdade de Filosofia e Ciências Humanas (FFCH) da Universidade Federal da Bahia (UFBA). Meu interesse pelas Humanidades, porém, começou antes da universidade. Cresci em uma família de professores da área e, principalmente a partir do ensino médio, fui percebendo que era nesse campo que queria construir minha trajetória."
+      },
+      {
+        "id": "p2",
+        "text": "Uma experiência especialmente importante nesse percurso foi minha passagem pelo Instituto Federal de Educação, Ciência e Tecnologia da Bahia (IFBA), campus Simões Filho, onde cursei o ensino médio integrado ao curso técnico em Metalurgia. Concluí o ensino médio, mas não o curso técnico, em razão das interrupções provocadas pela pandemia de Covid-19. Ainda assim, considero o período no IFBA uma parte fundamental da minha formação, tanto pelas experiências quanto pelas pessoas e relações que construí ali."
+      },
+      {
+        "id": "p3",
+        "text": "Meu interesse atual por jogos e culturas digitais também nasce de uma experiência pessoal. Jogo League of Legends desde 2020, e minha experiência como mulher em um ambiente de jogo competitivo foi marcada por diferentes situações de hostilidade e pela percepção recorrente de que aquele espaço nem sempre me reconhecia como alguém que deveria estar ali. Essas experiências ajudaram a transformar uma vivência cotidiana em uma questão de pesquisa."
+      },
+      {
+        "id": "p4",
+        "text": "É a partir dessas experiências que venho construindo questões sobre gênero, tecnologia, sociabilidade, pertencimento e conflito em ambientes digitais, especialmente em jogos e comunidades de jogadores."
+      }
+    ]
+  },
+  "texts": {
+    "meta.title": "Lídia Belas — Pesquisadora · Antropologia Digital, Gênero e Culturas Digitais",
+    "meta.description": "Lídia Belas — graduanda em Ciências Sociais/UFBA, bolsista PIBIC no LABHDUFBA. Pesquisa misoginia online, jogos digitais, gênero e tecnologia.",
+    "skipToContent": "Pular para o conteúdo",
+    "nav.about": "Sobre",
+    "nav.research": "Pesquisa",
+    "nav.trajectory": "Trajetória",
+    "nav.records": "Registros",
+    "nav.projects": "Projetos",
+    "nav.publications": "Produção",
+    "nav.methods": "Métodos",
+    "nav.contact": "Contato",
+    "hero.eyebrow": "Antropologia · Gênero · Culturas Digitais",
+    "hero.subtitle": "Pesquisadora em formação · Humanidades Digitais · UFBA",
+    "hero.research": "Misoginia online em jogos digitais e comunidades de jogadores, a partir de uma abordagem antropológica.",
+    "hero.lattes": "Lattes",
+    "hero.email": "E-mail",
+    "about.label": "Sobre mim",
+    "about.affiliationLabel": "Vínculo institucional",
+    "research.label": "Agenda de pesquisa",
+    "research.focus": "Meu foco principal atualmente é a misoginia online em jogos e comunidades de jogadores, investigada a partir de uma abordagem antropológica que articula pesquisa em ambientes digitais e exploração de corpus.",
+    "trajectory.label": "Trajetória",
+    "records.label": "Em espaços acadêmicos",
+    "projects.label": "Projetos",
+    "publications.label": "Produção acadêmica",
+    "publications.view": "Ver publicação",
+    "methods.label": "Métodos & ferramentas",
+    "methods.approaches": "Métodos e abordagens",
+    "methods.tools": "Ferramentas",
+    "contact.label": "Contato",
+    "contact.intro": "Para colaborações, orientação acadêmica ou conversas sobre pesquisa:",
+    "footer.backTop": "↑ topo",
+    "hero.tagline": "Aprender, pesquisar e compartilhar"
+  }
+}
