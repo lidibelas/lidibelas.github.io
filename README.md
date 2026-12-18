@@ -16,6 +16,7 @@ O editor é uma **ferramenta pessoal fora do site público**. Ele não faz parte
 | Mudar um texto, a bio, o e-mail ou um link | Abrir o editor → alterar o campo → baixar `site.json` |
 | Adicionar um parágrafo no Sobre | Editor → Sobre mim → Parágrafos → Adicionar item |
 | Adicionar um projeto, trajetória ou publicação | Editor → Trajetória, projetos, métodos e publicações |
+| Atualizar representação estudantil ou extensão | Editor → Extensão e representação estudantil |
 | Adicionar fotos ou registros acadêmicos | Preparar a foto no editor → copiar o caminho → adicionar item no conteúdo |
 | Corrigir uma tradução | Editar o valor correspondente em `locales/en.json` ou `locales/es.json` |
 | Alterar a aparência | Só mexer em `styles.css` se realmente quiser alterar o design |
@@ -54,6 +55,18 @@ Abra **Trajetória, projetos, métodos e publicações**, depois a lista desejad
 - **Produção acadêmica:** ano, título, periódico/congresso, autores e link verificável.
 
 Se você deixar uma dessas listas vazia, a seção correspondente é escondida automaticamente. Não invente informações só para preencher campos.
+
+### Extensão e representação estudantil
+
+Abra **Extensão e representação estudantil**. A lista reúne coletivos, representações e atividades de extensão, separados dos vínculos de pesquisa.
+
+- Para incluir uma organização, use **Adicionar item** e preencha título, função, período e descrição.
+- Para incluir um projeto dentro da organização, abra **Iniciativas e projetos de extensão** e use **Adicionar item**. Preencha título, situação/período e descrição.
+- A logo é opcional: prepare-a na categoria **Logo institucional** e cole o caminho `images/institutions/...` no campo **Caminho do logo**. Envie a cópia preparada à pasta indicada.
+- Em **Link**, use o endereço HTTPS oficial do coletivo. Ao clicar na logo, o visitante abre esse endereço. Se não houver logo, aparece um link de texto.
+- Se ainda não participou de um projeto, descreva sua situação real (por exemplo, aprovado), sem apresentar a atividade como já realizada.
+- Para não deixar seções vazias, remova um item se não quiser publicá-lo.
+- Se estiver usando uma versão antiga do editor pessoal, baixe a versão atualizada da sua Biblioteca para ter os botões da nova seção.
 
 ### Dados pessoais e vínculos
 
