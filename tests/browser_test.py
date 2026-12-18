@@ -2,11 +2,9 @@
 import copy
 import json
 import threading
-import tempfile
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -74,27 +72,14 @@ try:
         dimensions(page,".record-image-wrap");no_overflow(page)
         print("OK: parágrafo novo, textos longos, oito registros, fallback de tradução e conteúdo não confiável")
         page.close()
-        # A ferramenta prepara e baixa imagem, sem enviar o original a servidor.
-        with tempfile.TemporaryDirectory() as temp:
-            file=Path(temp)/"original.jpg"
-            img=Image.new("RGB",(2200,1000),"#492f16");exif=Image.Exif();exif[270]="Teste privado"
-            img.save(file,exif=exif)
-            page=chromium.new_page(accept_downloads=True)
-            page.goto(url+"/editor.html")
-            page.locator("#download-content").wait_for()
-            page.locator("#photo").set_input_files(file)
-            page.get_by_role("button",name="Preparar imagem",exact=True).click()
-            page.locator("#download-image:not([disabled])").wait_for()
-            with page.expect_download() as event: page.locator("#download-image").click()
-            image=event.value.path()
-            with Image.open(image) as cleaned:
-                assert max(cleaned.size)<=1600 and not cleaned.getexif()
-                assert image.stat().st_size<=500000
-            with page.expect_download() as event: page.locator("#download-content").click()
-            downloaded=json.loads(event.value.path().read_text())
-            assert downloaded["config"]["name"]==site["config"]["name"]
-            print("OK: editor exporta JSON e imagem redimensionada sem EXIF")
-            page.close()
+        # Não disponibilizar o editor no site público.
+        page=chromium.new_page()
+        for name in ("editor.html", "editor.css", "editor.js"):
+            assert not (ROOT/name).exists(), f"Arquivo pessoal presente no site: {name}"
+            response=page.goto(url+"/"+name)
+            assert response.status==404, f"Editor ainda acessível: {name}"
+        print("OK: arquivos do editor pessoal ausentes do site público")
+        page.close()
         chromium.close()
 finally:
     server.shutdown()
