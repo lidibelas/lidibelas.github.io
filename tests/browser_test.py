@@ -42,7 +42,12 @@ try:
             page.on("pageerror",lambda e:errors.append(str(e)))
             for lang in ["pt","en","es"]:
                 open_site(page,lang)
-                assert page.locator("#nav-menu a").count()==8
+                assert page.locator("#nav-menu a").count()==7+bool(site["content"]["trajectory"])
+                assert page.locator("#trajectory").is_visible()==bool(site["content"]["trajectory"])
+                assert page.locator("#nav-menu a[href='#trajectory']").count()==int(bool(site["content"]["trajectory"]))
+                assert page.locator("#projects-container .project-card").count()==len(site["content"]["projects"])
+                project_title={"pt":"Projetos de pesquisa","en":"Research projects","es":"Proyectos de investigación"}[lang]
+                assert page.locator("#projects h2").inner_text()==project_title
                 assert page.locator("#extension").is_visible()
                 assert page.locator("#extension-container .extension-card").count()==len(site["content"]["extension"])
                 assert page.locator("#extension .extension-initiative").count()==1
@@ -88,6 +93,17 @@ try:
         assert page.locator("#extension .extension-card").nth(1).locator("a, img").count()==0
         dimensions(page,".record-image-wrap");no_overflow(page)
         print("OK: parágrafo novo, textos longos, oito registros, fallback de tradução e conteúdo não confiável")
+        page.close()
+        # Uma nova entrada de trajetória reativa automaticamente seção e menu.
+        page=chromium.new_page(viewport={"width":390,"height":844},reduced_motion="reduce")
+        data=copy.deepcopy(site)
+        data["content"]["trajectory"]=[{"id":"teste-trajetoria","period":"2030","title":"Experiência futura","institution":"Instituição","desc":"Exemplo somente para o teste."}]
+        page.route("**/data/site.json",lambda r:r.fulfill(json=data))
+        open_site(page,"pt")
+        assert page.locator("#trajectory").is_visible()
+        assert page.locator("#nav-menu a[href='#trajectory']").count()==1
+        assert page.locator("#timeline-container h3").inner_text()=="Experiência futura"
+        no_overflow(page)
         page.close()
         # Se não houver atuação, esconda seção e link do menu.
         page=chromium.new_page(viewport={"width":320,"height":800},reduced_motion="reduce")
