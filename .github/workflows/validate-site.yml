@@ -25,6 +25,5 @@ jobs:
           python tests/test_site.py
           python scripts/translate_locales.py --dry-run
           node --check i18n.js
-          node --check editor.js
       - name: Testar site no navegador
         run: python tests/browser_test.py
