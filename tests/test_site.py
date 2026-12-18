@@ -30,6 +30,25 @@ class SiteTests(unittest.TestCase):
         new = extract(s)
         self.assertEqual(new["about.extra"], "Mais um parágrafo.")
         for k in expected: self.assertEqual(new[k],expected[k])
+    def test_extension(self):
+        s = load_site()
+        entry = s["content"]["extension"][0]
+        prefix = "extension." + entry["id"] + "."
+        self.assertEqual(extract(s)[prefix+"title"],entry["title"])
+        initiative=entry["initiatives"][0]
+        self.assertEqual(extract(s)[prefix+"initiatives."+initiative["id"]+".desc"],initiative["desc"])
+        entry["logo"]="https://external.invalid/logo.png"
+        with self.assertRaises(ValueError): validate(s)
+        entry["logo"]=""
+        entry["url"]="javascript:alert(1)"
+        with self.assertRaises(ValueError): validate(s)
+        entry["url"]=""
+        entry["initiatives"].append(initiative)
+        with self.assertRaises(ValueError): validate(s)
+        s["content"]["extension"]=[]
+        validate(s)
+        del s["content"]["extension"]
+        validate(s)
     def test_translate_changed_and_manual(self):
         old = {"a":{"source":"antigo","translation":"old"},"b":{"source":"igual","translation":"same"},"c":{"source":"anterior","translation":"previous"}}
         target = {"a":"old","b":"same","c":"Manually edited"}

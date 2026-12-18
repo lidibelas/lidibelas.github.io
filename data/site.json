@@ -168,7 +168,26 @@
         "text": "Git/GitHub"
       }
     ],
-    "publications": []
+    "publications": [],
+    "extension": [
+      {
+        "id": "caciso",
+        "period": "2025 — atual",
+        "title": "Centro Acadêmico de Ciências Sociais — CACISO/UFBA",
+        "role": "Integrante da gestão horizontal",
+        "desc": "Atuo na gestão horizontal do CACISO, com responsabilidades compartilhadas na coordenação de projetos de extensão, na participação em reuniões de departamento e colegiado, e na criação e gestão das redes sociais. Produzi as artes do final da gestão Manicongo e de toda a gestão Sussuarana.",
+        "logo": "images/institutions/caciso.png",
+        "url": "https://www.instagram.com/cacisoufba/",
+        "initiatives": [
+          {
+            "id": "cidades-pelas-margens",
+            "period": "Aprovado em dezembro de 2026 · UFBA e TETO",
+            "title": "Construindo Cidades pelas Margens: Etnografia Coletiva, Direito à Moradia e atividade de extensão na Bahia",
+            "desc": "Projeto de extensão em parceria entre a UFBA, a TETO e moradores. A proposta articula etnografia coletiva e direito à moradia, com identificação participativa de demandas, produção e sistematização de dados e devolutiva às comunidades."
+          }
+        ]
+      }
+    ]
   },
   "records": [
     {
@@ -242,6 +261,9 @@
     "contact.label": "Contato",
     "contact.intro": "Para colaborações, orientação acadêmica ou conversas sobre pesquisa:",
     "footer.backTop": "↑ topo",
-    "hero.tagline": "Aprender, pesquisar e compartilhar"
+    "hero.tagline": "Aprender, pesquisar e compartilhar",
+    "nav.extension": "Extensão",
+    "extension.label": "Extensão e representação estudantil",
+    "extension.visit": "Instagram do coletivo"
   }
 }

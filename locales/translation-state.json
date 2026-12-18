@@ -128,6 +128,18 @@
       "source": "Aprender, pesquisar e compartilhar",
       "translation": "Learn, search and share"
     },
+    "nav.extension": {
+      "source": "Extensão",
+      "translation": "Outreach"
+    },
+    "extension.label": {
+      "source": "Extensão e representação estudantil",
+      "translation": "University outreach and student representation"
+    },
+    "extension.visit": {
+      "source": "Instagram do coletivo",
+      "translation": "Organization’s Instagram"
+    },
     "about.p1": {
       "source": "Sou graduanda em Ciências Sociais — Antropologia pela Faculdade de Filosofia e Ciências Humanas (FFCH) da Universidade Federal da Bahia (UFBA). Meu interesse pelas Humanidades, porém, começou antes da universidade. Cresci em uma família de professores da área e, principalmente a partir do ensino médio, fui percebendo que era nesse campo que queria construir minha trajetória.",
       "translation": "I am an undergraduate student in Social Sciences — Anthropology at the Faculty of Philosophy and Human Sciences (FFCH) of the Federal University of Bahia (UFBA). My interest in the Humanities, however, began before university. I grew up in a family of teachers in the area and, especially from high school, I realized that it was in this field that I wanted to build my trajectory."
@@ -207,6 +219,34 @@
     "projects.desinformacao-saude.tags.3": {
       "source": "LABHDUFBA",
       "translation": "LABHDUFBA"
+    },
+    "extension.caciso.title": {
+      "source": "Centro Acadêmico de Ciências Sociais — CACISO/UFBA",
+      "translation": "Social Sciences Student Center — CACISO/UFBA"
+    },
+    "extension.caciso.role": {
+      "source": "Integrante da gestão horizontal",
+      "translation": "Member of the horizontal leadership team"
+    },
+    "extension.caciso.period": {
+      "source": "2025 — atual",
+      "translation": "2025 — present"
+    },
+    "extension.caciso.desc": {
+      "source": "Atuo na gestão horizontal do CACISO, com responsabilidades compartilhadas na coordenação de projetos de extensão, na participação em reuniões de departamento e colegiado, e na criação e gestão das redes sociais. Produzi as artes do final da gestão Manicongo e de toda a gestão Sussuarana.",
+      "translation": "I serve on CACISO’s horizontal leadership team, sharing responsibility for coordinating university outreach projects, attending department and program council meetings, and creating and managing social media. I produced the graphic designs for the final period of the Manicongo administration and throughout the Sussuarana administration."
+    },
+    "extension.caciso.initiatives.cidades-pelas-margens.title": {
+      "source": "Construindo Cidades pelas Margens: Etnografia Coletiva, Direito à Moradia e atividade de extensão na Bahia",
+      "translation": "Building Cities from the Margins: Collective Ethnography, the Right to Housing and University Outreach in Bahia"
+    },
+    "extension.caciso.initiatives.cidades-pelas-margens.period": {
+      "source": "Aprovado em dezembro de 2026 · UFBA e TETO",
+      "translation": "Approved in December 2026 · UFBA and TETO"
+    },
+    "extension.caciso.initiatives.cidades-pelas-margens.desc": {
+      "source": "Projeto de extensão em parceria entre a UFBA, a TETO e moradores. A proposta articula etnografia coletiva e direito à moradia, com identificação participativa de demandas, produção e sistematização de dados e devolutiva às comunidades.",
+      "translation": "A university outreach project in partnership with UFBA, TETO and residents. The proposal combines collective ethnography and the right to housing, with participatory identification of needs, production and organization of data, and sharing findings with communities."
     },
     "methods.list.0": {
       "source": "Métodos digitais",
@@ -434,6 +474,18 @@
       "source": "Aprender, pesquisar e compartilhar",
       "translation": "Aprende, busca y comparte"
     },
+    "nav.extension": {
+      "source": "Extensão",
+      "translation": "Extensión"
+    },
+    "extension.label": {
+      "source": "Extensão e representação estudantil",
+      "translation": "Extensión universitaria y representación estudiantil"
+    },
+    "extension.visit": {
+      "source": "Instagram do coletivo",
+      "translation": "Instagram del colectivo"
+    },
     "about.p1": {
       "source": "Sou graduanda em Ciências Sociais — Antropologia pela Faculdade de Filosofia e Ciências Humanas (FFCH) da Universidade Federal da Bahia (UFBA). Meu interesse pelas Humanidades, porém, começou antes da universidade. Cresci em uma família de professores da área e, principalmente a partir do ensino médio, fui percebendo que era nesse campo que queria construir minha trajetória.",
       "translation": "Soy estudiante de pregrado en Ciencias Sociales — Antropología en la Facultad de Filosofía y Ciencias Humanas (FFCH) de la Universidad Federal de Bahía (UFBA). Mi interés por las Humanidades, sin embargo, comenzó antes de la universidad. Crecí en una familia de profesores de la zona y, sobre todo desde el instituto, me di cuenta de que era en este campo donde quería construir mi trayectoria."
@@ -513,6 +565,34 @@
     "projects.desinformacao-saude.tags.3": {
       "source": "LABHDUFBA",
       "translation": "LABHDUFBA"
+    },
+    "extension.caciso.title": {
+      "source": "Centro Acadêmico de Ciências Sociais — CACISO/UFBA",
+      "translation": "Centro Académico de Ciencias Sociales — CACISO/UFBA"
+    },
+    "extension.caciso.role": {
+      "source": "Integrante da gestão horizontal",
+      "translation": "Integrante de la gestión horizontal"
+    },
+    "extension.caciso.period": {
+      "source": "2025 — atual",
+      "translation": "2025 — actualidad"
+    },
+    "extension.caciso.desc": {
+      "source": "Atuo na gestão horizontal do CACISO, com responsabilidades compartilhadas na coordenação de projetos de extensão, na participação em reuniões de departamento e colegiado, e na criação e gestão das redes sociais. Produzi as artes do final da gestão Manicongo e de toda a gestão Sussuarana.",
+      "translation": "Participo en la gestión horizontal del CACISO, con responsabilidades compartidas en la coordinación de proyectos de extensión, la participación en reuniones del departamento y del consejo académico, y la creación y gestión de las redes sociales. Produje las piezas gráficas del final de la gestión Manicongo y de toda la gestión Sussuarana."
+    },
+    "extension.caciso.initiatives.cidades-pelas-margens.title": {
+      "source": "Construindo Cidades pelas Margens: Etnografia Coletiva, Direito à Moradia e atividade de extensão na Bahia",
+      "translation": "Construyendo ciudades desde los márgenes: etnografía colectiva, derecho a la vivienda y actividad de extensión en Bahía"
+    },
+    "extension.caciso.initiatives.cidades-pelas-margens.period": {
+      "source": "Aprovado em dezembro de 2026 · UFBA e TETO",
+      "translation": "Aprobado en diciembre de 2026 · UFBA y TETO"
+    },
+    "extension.caciso.initiatives.cidades-pelas-margens.desc": {
+      "source": "Projeto de extensão em parceria entre a UFBA, a TETO e moradores. A proposta articula etnografia coletiva e direito à moradia, com identificação participativa de demandas, produção e sistematização de dados e devolutiva às comunidades.",
+      "translation": "Proyecto de extensión en colaboración entre la UFBA, TETO y residentes. La propuesta articula la etnografía colectiva y el derecho a la vivienda, con identificación participativa de demandas, producción y sistematización de datos y devolución de resultados a las comunidades."
     },
     "methods.list.0": {
       "source": "Métodos digitais",

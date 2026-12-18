@@ -70,6 +70,13 @@ def extract(site):
                 add(f"{group}.{row['id']}.{k}", row[k])
             if group == "projects":
                 add_list(f"projects.{row['id']}.tags.", row.get("tags", []))
+    for row in items(content.get("extension", []), "extension"):
+        prefix = f"extension.{row['id']}."
+        for field in ("title", "role", "period", "desc"):
+            add(prefix + field, row[field])
+        for initiative in items(row.get("initiatives", []), prefix + "initiatives"):
+            for field in ("title", "period", "desc"):
+                add(prefix + f"initiatives.{initiative['id']}.{field}", initiative[field])
     add_list("methods.list.", content["methods"])
     add_list("tools.list.", content["tools"])
     for row in items(site["records"], "records"):
@@ -100,6 +107,20 @@ def validate(site, root=ROOT):
         image(row["image"], "Registro", root)
         text(row["alt"], "Descrição alternativa da foto", True)
         link(row.get("link", ""), "Link do registro")
+    for row in content.get("extension", []):
+        text(row["title"], "Organização de extensão/representação", True)
+        text(row["role"], "Função", True)
+        text(row["period"], "Período", True)
+        text(row["desc"], "Descrição", True)
+        logo = row.get("logo", "")
+        if logo and (not isinstance(logo, str) or not logo.startswith("images/institutions/")):
+            raise ValueError("Logo de extensão: use images/institutions/")
+        image(logo, "Logo de extensão", root, optional=True)
+        link(row.get("url", ""), "Link de extensão")
+        for initiative in row.get("initiatives", []):
+            text(initiative["title"], "Iniciativa de extensão", True)
+            text(initiative["period"], "Período/situação", True)
+            text(initiative["desc"], "Descrição da iniciativa", True)
     for row in content["publications"]:
         link(row.get("url", ""), "Link da publicação")
     assert cfg["languages"]["default"] == "pt", "O idioma-fonte deve permanecer pt"

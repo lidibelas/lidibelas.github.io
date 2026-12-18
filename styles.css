@@ -232,6 +232,7 @@ body {
 .section-about { background: var(--paper); }
 .section-research { background: var(--paper-warm); }
 .section-trajectory { background: var(--paper); }
+.section-extension { background: var(--paper-warm); }
 .section-projects { background: var(--paper-warm); }
 .section-publications { background: var(--paper); }
 .section-methods { background: var(--paper-warm); }
@@ -438,6 +439,19 @@ body {
   border-radius: 3px;
   margin-right: 6px;
   margin-bottom: 4px;
+}
+
+/* --- Extensão e representação estudantil --- */
+.extension-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.extension-logo-link { display: inline-block; max-width: 100%; }
+.extension-logo { display: block; width: 112px; max-width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.project-card .extension-role { margin-bottom: 12px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.extension-initiative { margin-top: 26px; padding: 20px 0 0 20px; border-top: 1px solid var(--rule); border-left: 2px solid var(--accent); min-width: 0; }
+.extension-initiative-period { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+.extension-initiative h4 { font-family: var(--font-display); font-size: 19px; line-height: 1.35; margin: 0 0 8px; font-weight: 600; }
+@media (max-width: 768px) {
+  .extension-meta { flex-direction: row; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .extension-logo { width: 80px; }
 }
 
 /* --- Publications --- */

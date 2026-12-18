@@ -44,6 +44,15 @@
         if (group === 'projects') addList('projects.' + item.id + '.tags.', item.tags || []);
       });
     });
+    (data.extension || []).forEach(function(item) {
+      var prefix = 'extension.' + item.id + '.';
+      ['title', 'role', 'period', 'desc'].forEach(function(field) { add(prefix + field, item[field]); });
+      (item.initiatives || []).forEach(function(initiative) {
+        ['title', 'period', 'desc'].forEach(function(field) {
+          add(prefix + 'initiatives.' + initiative.id + '.' + field, initiative[field]);
+        });
+      });
+    });
     addList('methods.list.', data.methods);
     addList('tools.list.', data.tools);
     rec.forEach(function(item) {
@@ -218,6 +227,7 @@
     renderAbout(t);
     renderResearchKeywords(t);
     renderTimeline(t);
+    renderExtension(t);
     renderRecords(t);
     renderProjects(t);
     renderPublications(t);
@@ -235,6 +245,7 @@
       { id: 'about', key: 'nav.about' },
       { id: 'research', key: 'nav.research' },
       { id: 'trajectory', key: 'nav.trajectory' },
+      { id: 'extension', key: 'nav.extension' },
       { id: 'records', key: 'nav.records' },
       { id: 'projects', key: 'nav.projects' },
       { id: 'publications', key: 'nav.publications' },
@@ -403,6 +414,61 @@
       entry.appendChild(body);
       container.appendChild(entry);
     });
+  }
+
+  function renderExtension(t) {
+    var container = document.getElementById('extension-container');
+    var section = document.getElementById('extension');
+    if (!container || !section) return;
+    container.replaceChildren();
+    var entries = Array.isArray(content.extension) ? content.extension : [];
+    entries.forEach(function(item) {
+      if (!item || typeof item.title !== 'string' || !item.title.trim()) return;
+      var prefix = 'extension.' + item.id + '.';
+      var value = function(field) { return t[prefix + field] || item[field] || ''; };
+      var card = node('article', 'project-card extension-card reveal');
+      var side = node('div', 'extension-meta');
+      side.appendChild(node('div', 'project-period', value('period')));
+      // Só o logo preparado e local é carregado; links externos validados.
+      var logoPath = typeof item.logo === 'string' && /^images\/institutions\/[a-zA-Z0-9][a-zA-Z0-9_.-]*\.(?:png|jpe?g|webp)$/i.test(item.logo) ? item.logo : '';
+      var logo = imageNode(logoPath, value('title'), 'extension-logo');
+      var link = externalLink(item.url, 'extension-logo-link', '');
+      if (logo) {
+        logo.width = 112; logo.height = 112;
+        logo.loading = 'lazy'; logo.decoding = 'async';
+        if (link) {
+          link.setAttribute('aria-label', (t['extension.visit'] || 'Instagram') + ': ' + value('title'));
+          link.appendChild(logo); side.appendChild(link);
+          logo.addEventListener('error', function() { link.replaceChildren(node('span', 'text-link', t['extension.visit'] || 'Instagram')); });
+        } else {
+          side.appendChild(logo);
+          logo.addEventListener('error', function() { logo.remove(); });
+        }
+      } else if (link) {
+        link.textContent = t['extension.visit'] || 'Instagram';
+        side.appendChild(link);
+      }
+      card.appendChild(side);
+      var body = node('div', 'extension-body');
+      body.appendChild(node('h3', '', value('title')));
+      if (value('role')) body.appendChild(node('p', 'extension-role', value('role')));
+      if (value('desc')) body.appendChild(node('p', '', value('desc')));
+      var initiatives = Array.isArray(item.initiatives) ? item.initiatives : [];
+      initiatives.forEach(function(initiative) {
+        if (!initiative || typeof initiative.title !== 'string' || !initiative.title.trim()) return;
+        var key = prefix + 'initiatives.' + initiative.id + '.';
+        var entry = node('div', 'extension-initiative');
+        var period = t[key + 'period'] || initiative.period;
+        if (period) entry.appendChild(node('div', 'extension-initiative-period', period));
+        entry.appendChild(node('h4', '', t[key + 'title'] || initiative.title));
+        if (initiative.desc) entry.appendChild(node('p', '', t[key + 'desc'] || initiative.desc));
+        body.appendChild(entry);
+      });
+      card.appendChild(body);
+      container.appendChild(card);
+    });
+    if (container.children.length) section.removeAttribute('hidden');
+    else hideSection('extension');
   }
 
   function renderRecords(t) {
