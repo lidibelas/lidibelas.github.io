@@ -29,12 +29,18 @@ on:
     paths:
       - 'data/lattes_cache.json'
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (SHA verificado)
+        with:
+          persist-credentials: false
 
       - name: Validate Lattes cache
         run: |
@@ -70,9 +76,6 @@ jobs:
             python3 -c "
           import json
           data = json.load(open('data/lattes_cache.json'))
-          meta = data.get('_meta', {})
-          print(f\"  Exportado em: {meta.get('exported_at', 'desconhecido')}\")
-          print(f\"  Lattes ID: {meta.get('lattes_id', 'desconhecido')}\")
           print(f\"  Formação: {len(data.get('education', []))} entradas\")
           print(f\"  Trajetória: {len(data.get('trajectory', []))} entradas\")
           print(f\"  Projetos: {len(data.get('projects', []))} entradas\")

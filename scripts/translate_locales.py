@@ -69,11 +69,15 @@ def translate_mymemory(text, source='pt', target='en'):
         with urllib.request.urlopen(req, timeout=15) as resp:
             data = json.loads(resp.read().decode('utf-8'))
         if data.get('responseStatus') == 200:
-            result = data.get('responseData', {}).get('translatedText', '').strip()
-            return result if result else None
+            result = data.get('responseData', {}).get('translatedText', '')
+            if not isinstance(result, str):
+                return None
+            result = result.strip()
+            # A tradução é texto não confiável; o site a renderiza literalmente.
+            return result if result and len(result) <= 10000 else None
         return None
     except Exception as e:
-        print('  MyMemory falhou para "{}...": {}'.format(text[:40], e), file=sys.stderr)
+        print('  MyMemory falhou: {}'.format(type(e).__name__), file=sys.stderr)
         return None
 
 
@@ -83,7 +87,7 @@ def translate(text, source='pt', target='en'):
     if result and result.strip():
         return result
     # Se falhou, mantém o texto original (melhor que vazio)
-    print('  Ambas as APIs falharam — mantendo texto em PT: "{}..."'.format(text[:40]), file=sys.stderr)
+    print('  Falha na tradução — mantendo texto em PT.', file=sys.stderr)
     return text
 
 
@@ -91,7 +95,11 @@ def load_json(filepath):
     """Carrega JSON com tratamento de erro."""
     try:
         with open(filepath, 'r', encoding='utf-8') as f:
-            return json.load(f)
+            data = json.load(f)
+            if not isinstance(data, dict):
+                print('  Arquivo de traduções deve conter um objeto JSON.', file=sys.stderr)
+                return {}
+            return {key: value for key, value in data.items() if isinstance(value, str)}
     except FileNotFoundError:
         return {}
     except json.JSONDecodeError as e:
@@ -144,7 +152,7 @@ def main():
                 new_data[key] = translated
                 translated_count += 1
                 status = 'NEW' if not existing else 'UPD'
-                print('  [{}] [{}] {} -> {}'.format(status, target_lang, pt_value[:50], translated[:50]))
+                print('  [{}] [{}] tradução processada'.format(status, target_lang))
                 # Rate limit: 1s entre requisicoes (MyMemory tem limite agressivo)
                 time.sleep(1)
 

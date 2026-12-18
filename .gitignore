@@ -8,3 +8,21 @@ Thumbs.db
 *~
 .vscode/
 .idea/
+
+# Segredos e dados locais (nunca publicar no GitHub Pages)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+*.xml
+*.zip
+!sitemap.xml
+__pycache__/
+*.py[cod]
+.venv/
+venv/
