@@ -199,8 +199,8 @@ O Lattes continua disponível pelo link do perfil. O cache do Lattes tem seu pr�
 Os testes automáticos validam IDs únicos, campos de texto, links e caminhos de imagem, dimensões, tamanho e metadados; também testam a página em Chrome para computador e celular, idiomas, inclusão de conteúdo, segurança e o editor.
 
 ```bash
-python -m pip install Pillow==11.3.0 playwright==1.52.0
-python -m playwright install chromium
+python -m pip install Pillow==13.0.0 playwright==1.62.0
+python -m playwright install chrome
 python tests/test_site.py
 python tests/browser_test.py
 python scripts/translate_locales.py --dry-run
