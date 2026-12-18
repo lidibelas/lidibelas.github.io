@@ -5,7 +5,7 @@
 # O que este workflow FAZ:
 # - Quando locales/pt.json é alterado (push na main)
 # - Roda scripts/translate_locales.py
-# - O script traduz PT -> EN e PT -> ES via Google Translate (gratuito, sem API key)
+# - O script traduz PT -> EN e PT -> ES via MyMemory (gratuito, sem API key)
 # - Faz commit dos en.json e es.json atualizados
 # - O GitHub Pages publica automaticamente
 #
@@ -30,32 +30,44 @@ on:
         required: false
         default: ''
 
+# Mantém as permissões mínimas por padrão; só este job precisa gravar
+# as traduções. O token não fica armazenado na configuração do checkout.
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: translate-locales-main
+  cancel-in-progress: false
 
 jobs:
   translate:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (SHA verificado)
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.11'
 
       - name: Translate PT to EN/ES
+        # O input chega como dado, nunca é interpolado no código do shell.
+        env:
+          TRANSLATE_FORCE: ${{ github.event.inputs.force }}
         run: |
-          FORCE_FLAG=""
-          if [ "${{ github.event.inputs.force }}" = "force" ]; then
-            FORCE_FLAG="--force"
+          if [ "$TRANSLATE_FORCE" = "force" ]; then
             echo "Modo FORCE: sobrescrevendo todas as traducoes"
+            python3 scripts/translate_locales.py --force
+          else
+            python3 scripts/translate_locales.py
           fi
-          python3 scripts/translate_locales.py $FORCE_FLAG
 
       - name: Check for changes
         id: changes
@@ -70,21 +82,30 @@ jobs:
           fi
 
       - name: Commit translations
+        id: publish
         if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git commit -m "i18n: traduz en.json e es.json automaticamente a partir de pt.json [skip ci]"
-          git push
+          # Autentica apenas nesta etapa, sem colocar o token na URL.
+          gh auth setup-git
+          git push origin HEAD:refs/heads/main
 
       - name: Summary
         if: always()
+        env:
+          TRANSLATIONS_CHANGED: ${{ steps.changes.outputs.changed }}
+          PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
         run: |
           echo "### Translate Locales" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          if [ "${{ steps.changes.outputs.changed }}" = "true" ]; then
+          if [ "$PUBLISH_OUTCOME" = "success" ]; then
             echo "Traducoes de EN e ES foram geradas e commitadas." >> $GITHUB_STEP_SUMMARY
-            echo "O GitHub Pages republicara automaticamente." >> $GITHUB_STEP_SUMMARY
-          else
+          elif [ "$TRANSLATIONS_CHANGED" = "false" ]; then
             echo "Nenhuma traducao nova necessaria." >> $GITHUB_STEP_SUMMARY
+          else
+            echo "A publicacao das traducoes nao foi concluida. Verifique o log." >> $GITHUB_STEP_SUMMARY
           fi
