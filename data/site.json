@@ -15,6 +15,15 @@
     "github": "https://github.com/lidibelas",
     "affiliations": [
       {
+        "id": "item-6cb69c756f94c4d6",
+        "role": "Ensino Médio e Técnico em Metalurgia ",
+        "lab": "Instituto Federal de Educação, Ciência e Tecnologia da Bahia -  Campus Simões Filho",
+        "labShort": "IFBA/SF",
+        "period": "2018-2022",
+        "logo": "images/institutions/logo-3.png",
+        "url": "https://portal.ifba.edu.br/simoes-filho"
+      },
+      {
         "role": "Graduanda em Ciências Sociais — Antropologia",
         "lab": "Faculdade de Filosofia e Ciências Humanas · UFBA",
         "labShort": "FFCH/UFBA",
@@ -112,7 +121,7 @@
         "id": "pibic2026",
         "period": "2026 — atual",
         "title": "Recuperação semântica e organização de corpus multimodal para arquitetura aplicada às Ciências Sociais",
-        "desc": "Plano de trabalho de iniciação científica em andamento no LABHDUFBA · UFBA.",
+        "desc": "Plano de trabalho de iniciação científica em andamento no LABHDUFBA.",
         "tags": [
           {
             "id": "0",
@@ -131,6 +140,13 @@
             "text": "LABHDUFBA"
           }
         ]
+      },
+      {
+        "id": "item-1713da39ab9d9167",
+        "period": "2026 — atual ",
+        "title": "Pesquisa sobre Misoginia e Violência de Gênero em Ambiente Digitais",
+        "desc": " Uma parceria da SAJU e do MJSP em conjunção com o LABHDUFBA, com o objetivo de enfrentar a misoginia online através do monitoramento de conteúdo público em redes sociais. ",
+        "tags": []
       }
     ],
     "methods": [
@@ -183,8 +199,8 @@
         "id": "caciso",
         "period": "2025 — atual",
         "title": "Centro Acadêmico de Ciências Sociais — CACISO/UFBA",
-        "role": "Integrante da gestão horizontal",
-        "desc": "Atuo na gestão horizontal do CACISO, com responsabilidades compartilhadas na coordenação de projetos de extensão, na participação em reuniões de departamento e colegiado, e na criação e gestão das redes sociais. Produzi as artes do final da gestão Manicongo e de toda a gestão Sussuarana.",
+        "role": "Integrante",
+        "desc": "Atuei no CACISO em 2025 na gestão Manicongo; e atuo na gestão Sussuarana com responsabilidades compartilhadas na coordenação de projetos de extensão, na participação em reuniões de departamento e colegiado, e na criação e gestão das redes sociais. ",
         "logo": "images/institutions/caciso.png",
         "url": "https://www.instagram.com/cacisoufba/",
         "initiatives": [
@@ -206,7 +222,8 @@
       "context": "Laboratório de Humanidades Digitais da UFBA",
       "caption": "Encerramento da 2ª Semana de Humanidades Digitais da UFBA, evento do qual participei também na organização.",
       "alt": "Lídia Belas participando da 2ª Semana de Humanidades Digitais da UFBA, evento que ajudou a organizar",
-      "id": "0"
+      "id": "0",
+      "link": ""
     },
     {
       "image": "images/records/Apresentacao_congresso_ufba_2025.jpg",
@@ -215,7 +232,18 @@
       "context": "Universidade Federal da Bahia",
       "caption": "Eu e Ludmmilla Gonçalves na apresentação oral do trabalho “Mas você é Índio mesmo?”, durante o congresso UFBA.",
       "alt": "Lídia Belas e Ludmilla Gonçalves durante apresentação no congresso UFBA",
-      "id": "1"
+      "id": "1",
+      "link": ""
+    },
+    {
+      "id": "item-fa9b7d8edf4a2eeb",
+      "image": "images/records/apresentacao-de-misoginia-no-lol.jpg",
+      "title": "Apresentação do meu trabalho \"Misoginia no League Of Legends\" ",
+      "year": "2026",
+      "context": "Universidade Federal da Bahia",
+      "caption": "Apresentação do meu trabalho que analisa através de ferramentas digitais e dados do YouTube se a misoginia aparece no discurso de criadores de conteúdo para o LoL ",
+      "alt": "Lídia Belas apresentando seu trabalho sobre misoginia no League of Legends na UFBA.",
+      "link": ""
     }
   ],
   "about": {
