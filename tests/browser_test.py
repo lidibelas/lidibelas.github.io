@@ -19,7 +19,9 @@ site=json.loads((ROOT/"data/site.json").read_text())
 def open_site(page,lang):
     page.goto(url+"/?lang="+lang)
     page.locator(f"html[lang={'pt-BR' if lang=='pt' else lang}]").wait_for(state="attached")
-    page.locator(".record-img").first.wait_for()
+    page.locator(".record-img").first.wait_for(state="attached", timeout=10000)
+    page.locator(".record-img").first.scroll_into_view_if_needed(timeout=10000)
+    assert page.locator(".record-img").first.bounding_box()["height"] > 0
 def no_overflow(page):
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), "Transbordamento horizontal"
 def dimensions(page,selector):
