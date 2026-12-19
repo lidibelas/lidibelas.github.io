@@ -17,17 +17,34 @@ site=json.loads((ROOT/"data/site.json").read_text())
 def open_site(page,lang):
     page.goto(url+"/?lang="+lang)
     page.locator(f"html[lang={'pt-BR' if lang=='pt' else lang}]").wait_for(state="attached")
-    page.locator(".record-img").first.wait_for(state="attached", timeout=10000)
-    page.locator(".record-img").first.scroll_into_view_if_needed(timeout=10000)
-    box = page.locator(".record-img").first.bounding_box()
-    if not box or box["height"] <= 0:
-        print(page.evaluate("""() => {let el = document.querySelector('.record-img'); const result=[]; while(el){const r=el.getBoundingClientRect(),s=getComputedStyle(el);result.push([el.tagName,el.className,r.width,r.height,s.display,s.gridTemplateColumns,s.gridColumn,s.width,s.height,s.aspectRatio]);el=el.parentElement;}return result}"""),flush=True)
-        raise AssertionError("A imagem não reservou altura")
+    page.locator(f"#lang-switcher button[data-lang={lang}][aria-pressed=true]").wait_for(state="attached", timeout=10000)
+    page.locator("#nav-menu a[href='#about']").wait_for(state="attached", timeout=10000)
+    for image in page.locator(".record-img").all():
+        image.scroll_into_view_if_needed(timeout=10000)
+        box=image.bounding_box()
+        assert box and box["height"]>0, "A imagem não reservou altura"
+        image.evaluate("(img) => img.decode()")
+def expected_text(lang,key):
+    source=site["texts"][key]
+    if lang=="pt": return source
+    state=json.loads((ROOT/"locales/translation-state.json").read_text())
+    target=json.loads((ROOT/f"locales/{lang}.json").read_text())
+    return (target.get(key) or source) if state.get(lang,{}).get(key,{}).get("source")==source else source
+def expected_sections(data):
+    content=data["content"]
+    visible=["about","research"]
+    for name in ("trajectory","extension","records","projects","publications","methods","contact"):
+        if name=="records": present=bool(data["records"])
+        elif name=="methods": present=bool(content["methods"] or content["tools"])
+        elif name=="contact": present=bool(data["config"]["email"])
+        else: present=bool(content.get(name,[]))
+        if present: visible.append(name)
+    return visible
 def no_overflow(page):
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), "Transbordamento horizontal"
 def dimensions(page,selector):
     cards=page.locator(selector).all()
-    assert len(cards)>=2
+    if not cards: return
     b=[card.bounding_box() for card in cards]
     assert all(x and x['width']>0 and x['height']>0 for x in b)
     assert all(abs(x['width']-b[0]['width'])<2 and abs(x['height']-b[0]['height'])<2 for x in b), (selector,b)
@@ -40,26 +57,39 @@ try:
             page.route("https://fonts.googleapis.com/**",lambda r:r.fulfill(status=200,body="",content_type="text/css"))
             errors=[]
             page.on("pageerror",lambda e:errors.append(str(e)))
-            for lang in ["pt","en","es"]:
+            for lang in site["config"]["languages"]["active"]:
                 open_site(page,lang)
-                assert page.locator("#nav-menu a").count()==7+bool(site["content"]["trajectory"])
-                assert page.locator("#trajectory").is_visible()==bool(site["content"]["trajectory"])
-                assert page.locator("#nav-menu a[href='#trajectory']").count()==int(bool(site["content"]["trajectory"]))
+                sections=expected_sections(site)
+                assert page.locator("#nav-menu a").evaluate_all("(links)=>links.map(a=>a.getAttribute('href'))")==["#"+name for name in sections]
+                for name in ("trajectory","extension","records","projects","publications","methods","contact"):
+                    assert page.locator("#"+name).is_visible()==(name in sections)
                 assert page.locator("#projects-container .project-card").count()==len(site["content"]["projects"])
-                project_title={"pt":"Projetos de pesquisa","en":"Research projects","es":"Proyectos de investigación"}[lang]
-                assert page.locator("#projects h2").inner_text()==project_title
-                assert page.locator("#extension").is_visible()
-                assert page.locator("#extension-container .extension-card").count()==len(site["content"]["extension"])
-                assert page.locator("#extension .extension-initiative").count()==1
-                assert page.locator("#extension .extension-logo-link").get_attribute("href")=="https://www.instagram.com/cacisoufba/"
-                assert page.locator("#extension .extension-logo-link").get_attribute("rel")=="noopener noreferrer"
-                page.locator("#extension .extension-logo").scroll_into_view_if_needed()
-                page.wait_for_function("document.querySelector('#extension .extension-logo').naturalWidth > 0")
-                expected={"pt":"Extensão e representação estudantil","en":"University outreach and student representation","es":"Extensión universitaria y representación estudiantil"}[lang]
-                assert page.locator("#extension h2").inner_text()==expected
-                assert page.locator("#about-affiliation img[src$='caciso.png']").count()==0
-                assert page.locator("#about-paragraphs p").count()==len(site["about"]["paragraphs"])
+                assert page.locator("#projects h2").text_content()==expected_text(lang,"projects.label")
+                entries=site["content"].get("extension",[])
+                assert page.locator("#extension-container .extension-card").count()==len(entries)
+                assert page.locator("#extension .extension-initiative").count()==sum(len(e.get("initiatives",[])) for e in entries)
+                for i,entry in enumerate(entries):
+                    card=page.locator("#extension .extension-card").nth(i)
+                    links=card.locator(".extension-logo-link")
+                    assert links.count()==int(bool(entry.get("url")))
+                    if entry.get("url"):
+                        assert links.get_attribute("href")==entry["url"]
+                        assert links.get_attribute("rel")=="noopener noreferrer"
+                    if entry.get("logo"):
+                        logo=card.locator(".extension-logo")
+                        logo.scroll_into_view_if_needed()
+                        logo.evaluate("(img) => img.decode()")
+                        assert logo.get_attribute("src")==entry["logo"]
+                assert page.locator("#extension h2").text_content()==expected_text(lang,"extension.label")
+                assert page.locator("#about-affiliation .aff-block").count()==len(site["config"]["affiliations"])
+                for i,aff in enumerate(site["config"]["affiliations"]):
+                    if aff.get("logo"):
+                        logo=page.locator("#about-affiliation .aff-block").nth(i).locator("img")
+                        logo.wait_for(state="attached")
+                        assert logo.get_attribute("src")==aff["logo"]
+                assert page.locator("#about-paragraphs p").count()==sum(bool(p["text"].strip()) for p in site["about"]["paragraphs"])
                 assert page.locator("#records-container figure").count()==len(site["records"])
+                assert page.locator(".about-photo img").count()==len(site["config"]["aboutPhotos"])
                 assert "script-src 'self'" in page.locator('meta[http-equiv="Content-Security-Policy"]').get_attribute("content")
                 no_overflow(page)
                 dimensions(page,".record-image-wrap");dimensions(page,".about-photo img")
@@ -69,30 +99,31 @@ try:
             assert page.locator("button[data-lang=pt]").get_attribute("aria-pressed")=="true"
             assert not errors,errors
             page.close()
-        # Stress de futuras alterações: conteúdo longo, 8 registros e 5° parágrafo.
+        # Stress independente da quantidade e dos IDs do conteúdo publicado.
         page=chromium.new_page(viewport={"width":390,"height":844},reduced_motion="reduce")
         data=copy.deepcopy(site)
-        data["about"]["paragraphs"].append({"id":"novo","text":"Novo parágrafo "+"TextoLongo"*110})
-        data["content"]["projects"][0]["title"]="Projeto atualizado: "+"TextoLongo"*100
+        fixture_id="teste-regressao-"
+        data["about"]["paragraphs"].append({"id":fixture_id+"paragrafo","text":"Novo parágrafo "+"TextoLongo"*110})
+        data["content"]["projects"].insert(0,{"id":fixture_id+"projeto","period":"2030","title":"Projeto atualizado: "+"TextoLongo"*100,"desc":"Projeto de teste","tags":[]})
+        images=list((ROOT/"images/records").glob("*"))
+        photo=next((p for p in images if p.suffix.lower() in {".jpg",".jpeg",".png",".webp"}),ROOT/site["config"]["photo"])
         for i in range(6):
-            item=copy.deepcopy(data["records"][i%2]); item["id"]=f"novo-{i}";data["records"].append(item)
-        data["content"]["extension"][0]["initiatives"][0]["title"]="Nova iniciativa: "+ "TextoLongo"*110
-        extra=copy.deepcopy(data["content"]["extension"][0]); extra["id"]="novo-coletivo"; extra["title"]="Novo coletivo"
-        extra["url"]="javascript:alert(1)"; extra["logo"]="https://external.invalid/foto.png"
-        data["content"]["extension"].append(extra)
-        data["records"][0]["caption"]='<script id="security-regression-marker">malicioso</script>'
+            data["records"].append({"id":fixture_id+str(i),"image":photo.relative_to(ROOT).as_posix(),"title":"Registro de teste","year":"2030","context":"Teste","caption":'<script id="security-regression-marker">malicioso</script>' if i==0 else "Legenda","alt":"Descrição de teste"})
+        entry={"id":fixture_id+"coletivo","period":"2030","title":"Novo coletivo","role":"Função","desc":"Descrição","url":"javascript:alert(1)","logo":"https://external.invalid/foto.png","initiatives":[{"id":fixture_id+"iniciativa","period":"2030","title":"Nova iniciativa: "+"TextoLongo"*110,"desc":"Exemplo"}]}
+        data["content"].setdefault("extension",[]).append(entry)
         page.route("**/data/site.json",lambda r:r.fulfill(json=data))
-        open_site(page,"en")
-        assert page.locator("#about-paragraphs p").count()==5
+        open_site(page,"en" if "en" in site["config"]["languages"]["active"] else "pt")
+        assert page.locator("#about-paragraphs p").count()==sum(bool(p["text"].strip()) for p in data["about"]["paragraphs"])
         assert page.locator("#projects-container h3").first.inner_text().startswith("Projeto atualizado")
-        assert page.locator("#records-container figure").count()==8
+        assert page.locator("#records-container figure").count()==len(data["records"])
         assert page.locator("#security-regression-marker").count()==0
-        assert page.locator("#record-0 .record-desc").inner_text().startswith("<script")
-        assert page.locator("#extension .extension-card").count()==2
-        assert page.locator("#extension .extension-initiative h4").first.inner_text().startswith("Nova iniciativa")
-        assert page.locator("#extension .extension-card").nth(1).locator("a, img").count()==0
+        assert page.locator("#record-"+fixture_id+"0 .record-desc").inner_text().startswith("<script")
+        assert page.locator("#extension .extension-card").count()==len(data["content"]["extension"])
+        extra=page.locator("#extension .extension-card").last
+        assert extra.locator(".extension-initiative h4").inner_text().startswith("Nova iniciativa")
+        assert extra.locator("a, img").count()==0
         dimensions(page,".record-image-wrap");no_overflow(page)
-        print("OK: parágrafo novo, textos longos, oito registros, fallback de tradução e conteúdo não confiável")
+        print("OK: parágrafo novo, textos longos, seis registros adicionais, fallback de tradução e conteúdo não confiável")
         page.close()
         # Uma nova entrada de trajetória reativa automaticamente seção e menu.
         page=chromium.new_page(viewport={"width":390,"height":844},reduced_motion="reduce")

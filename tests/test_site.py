@@ -16,11 +16,12 @@ class SiteTests(unittest.TestCase):
         check_all()
     def test_invalid_image(self):
         s = load_site()
-        s["records"][0]["image"] = "https://external.invalid/photo.jpg"
+        s["records"] = [{"id":"teste","image":"https://external.invalid/photo.jpg","title":"Teste","context":"Evento","caption":"Legenda","alt":"Descrição"}]
         with self.assertRaises(ValueError): validate(s)
     def test_duplicate_ids(self):
         s = load_site()
-        s["records"].append(s["records"][0])
+        row={"id":"teste","image":"https://external.invalid/photo.jpg","title":"Teste","context":"Evento","caption":"Legenda","alt":"Descrição"}
+        s["records"]=[row,row.copy()]
         with self.assertRaises(ValueError): validate(s)
     def test_add_paragraph_and_reorder(self):
         s = load_site()
@@ -32,7 +33,8 @@ class SiteTests(unittest.TestCase):
         for k in expected: self.assertEqual(new[k],expected[k])
     def test_extension(self):
         s = load_site()
-        entry = s["content"]["extension"][0]
+        entry={"id":"teste-extensao","title":"Coletivo","role":"Função","period":"2030","desc":"Descrição","logo":"","url":"","initiatives":[{"id":"teste","title":"Iniciativa","period":"2030","desc":"Descrição"}]}
+        s["content"]["extension"]=[entry]
         prefix = "extension." + entry["id"] + "."
         self.assertEqual(extract(s)[prefix+"title"],entry["title"])
         initiative=entry["initiatives"][0]

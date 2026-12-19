@@ -87,7 +87,7 @@ Uma foto pode conter informações invisíveis, como localização GPS, aparelho
 2. Escolha a categoria.
 3. Selecione a fotografia original (JPEG, PNG ou WebP).
 4. Clique **Preparar imagem**. Confira a prévia, as dimensões e o tamanho.
-5. Clique **Baixar imagem preparada**. O editor gera uma nova imagem a partir dos pixels. A foto original permanece com você.
+5. Clique **Baixar imagem preparada**. O editor gera uma nova imagem a partir dos pixels e elimina também os metadados adicionados automaticamente pelo navegador. A foto original permanece com você. Use a versão mais recente do editor pessoal, disponível na sua Biblioteca.
 6. Anote o caminho indicado, por exemplo, `images/records/meu-evento.jpg`.
 7. Use o arquivo **preparado**, não o original, no GitHub.
 
@@ -174,7 +174,7 @@ Se a publicação automática das traduções falhar mesmo após salvá-las, abr
 3. Aguarde a verificação **Verificar site** (pode levar alguns minutos).
    - 🟢 **Verde:** os testes passaram.
    - 🟡 **Amarelo:** ainda está rodando.
-   - 🔴 **Vermelho:** não publique. Clique para ver o motivo (imagem grande, caminho inexistente, formato errado, conteúdo que não passa etc.). Corrija na mesma branch e aguarde os testes de novo.
+   - 🔴 **Vermelho:** não publique. Clique para ver o motivo (imagem grande, caminho inexistente, formato errado, conteúdo que não passa etc.). Corrija na mesma branch e aguarde os testes de novo. Não crie outro Pull Request nem use **Re-run jobs** para testar a correção: um novo commit nessa mesma branch inicia os testes automaticamente.
 4. Confira a aba **Files changed** para ver apenas as mudanças esperadas.
 5. Clique em **Merge pull request → Confirm merge** somente com a verificação verde.
 6. Veja o [site](https://lidibelas.github.io/). Aguarde o Pages publicar. Depois confira as traduções.
