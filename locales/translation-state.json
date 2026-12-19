@@ -209,8 +209,8 @@
       "translation": "Semantic retrieval and organization of a multimodal corpus for architecture applied to the Social Sciences"
     },
     "projects.pibic2026.desc": {
-      "source": "Plano de trabalho de iniciação científica em andamento no LABHDUFBA · UFBA.",
-      "translation": "Ongoing undergraduate research work plan at LABHDUFBA · UFBA."
+      "source": "Plano de trabalho de iniciação científica em andamento no LABHDUFBA.",
+      "translation": "Undergraduate research work plan in progress at LABHDUFBA."
     },
     "projects.pibic2026.tags.0": {
       "source": "PIBIC",
@@ -228,21 +228,29 @@
       "source": "LABHDUFBA",
       "translation": "LABHDUFBA"
     },
+    "projects.item-1713da39ab9d9167.title": {
+      "source": "Pesquisa sobre Misoginia e Violência de Gênero em Ambiente Digitais",
+      "translation": "Survey on Misogyny and Gender-Based Violence in Digital Environments"
+    },
+    "projects.item-1713da39ab9d9167.desc": {
+      "source": " Uma parceria da SAJU e do MJSP em conjunção com o LABHDUFBA, com o objetivo de enfrentar a misoginia online através do monitoramento de conteúdo público em redes sociais. ",
+      "translation": "A partnership between SAJU and MJSP in conjunction with LABHDUFBA, with the aim of tackling online misogyny by monitoring public content on social media."
+    },
     "extension.caciso.title": {
       "source": "Centro Acadêmico de Ciências Sociais — CACISO/UFBA",
       "translation": "Social Sciences Student Center — CACISO/UFBA"
     },
     "extension.caciso.role": {
-      "source": "Integrante da gestão horizontal",
-      "translation": "Member of the horizontal leadership team"
+      "source": "Integrante",
+      "translation": "Member"
     },
     "extension.caciso.period": {
       "source": "2025 — atual",
       "translation": "2025 — present"
     },
     "extension.caciso.desc": {
-      "source": "Atuo na gestão horizontal do CACISO, com responsabilidades compartilhadas na coordenação de projetos de extensão, na participação em reuniões de departamento e colegiado, e na criação e gestão das redes sociais. Produzi as artes do final da gestão Manicongo e de toda a gestão Sussuarana.",
-      "translation": "I serve on CACISO’s horizontal leadership team, sharing responsibility for coordinating university outreach projects, attending department and program council meetings, and creating and managing social media. I produced the graphic designs for the final period of the Manicongo administration and throughout the Sussuarana administration."
+      "source": "Atuei no CACISO em 2025 na gestão Manicongo; e atuo na gestão Sussuarana com responsabilidades compartilhadas na coordenação de projetos de extensão, na participação em reuniões de departamento e colegiado, e na criação e gestão das redes sociais. ",
+      "translation": "I worked at CACISO in 2025 under the Manicongo administration, and I currently work under the Sussuarana administration with shared responsibilities for coordinating outreach projects, participating in department and faculty meetings, and creating and managing social media."
     },
     "extension.caciso.initiatives.cidades-pelas-margens.title": {
       "source": "Construindo Cidades pelas Margens: Etnografia Coletiva, Direito à Moradia e atividade de extensão na Bahia",
@@ -327,6 +335,34 @@
     "records.1.alt": {
       "source": "Lídia Belas e Ludmilla Gonçalves durante apresentação no congresso UFBA",
       "translation": "Lídia Belas and Ludmilla Gonçalves during a presentation at the UFBA congress"
+    },
+    "records.item-fa9b7d8edf4a2eeb.title": {
+      "source": "Apresentação do meu trabalho \"Misoginia no League Of Legends\" ",
+      "translation": "Presentation of my paper \"Misogyny in League of Legends\""
+    },
+    "records.item-fa9b7d8edf4a2eeb.context": {
+      "source": "Universidade Federal da Bahia",
+      "translation": "Federal University of Bahia"
+    },
+    "records.item-fa9b7d8edf4a2eeb.caption": {
+      "source": "Apresentação do meu trabalho que analisa através de ferramentas digitais e dados do YouTube se a misoginia aparece no discurso de criadores de conteúdo para o LoL ",
+      "translation": "Presentation of my work, which uses digital tools and YouTube data to analyze whether misogyny appears in the discourse of content creators for LoL"
+    },
+    "records.item-fa9b7d8edf4a2eeb.alt": {
+      "source": "Lídia Belas apresentando seu trabalho sobre misoginia no League of Legends na UFBA.",
+      "translation": "Lídia Belas presenting her work on misogyny in League of Legends at UFBA."
+    },
+    "affiliations.item-6cb69c756f94c4d6.role": {
+      "source": "Ensino Médio e Técnico em Metalurgia ",
+      "translation": "High School and Technical Education in Metallurgy"
+    },
+    "affiliations.item-6cb69c756f94c4d6.lab": {
+      "source": "Instituto Federal de Educação, Ciência e Tecnologia da Bahia -  Campus Simões Filho",
+      "translation": "Federal Institute of Education, Science and Technology of Bahia - Simões Filho Campus"
+    },
+    "affiliations.item-6cb69c756f94c4d6.period": {
+      "source": "2018-2022",
+      "translation": "2018-2022"
     },
     "affiliations.0.role": {
       "source": "Graduanda em Ciências Sociais — Antropologia",
@@ -563,8 +599,8 @@
       "translation": "Recuperación semántica y organización de un corpus multimodal para la arquitectura aplicada a las Ciencias Sociales"
     },
     "projects.pibic2026.desc": {
-      "source": "Plano de trabalho de iniciação científica em andamento no LABHDUFBA · UFBA.",
-      "translation": "Plan de trabajo de iniciación científica en curso en LABHDUFBA · UFBA."
+      "source": "Plano de trabalho de iniciação científica em andamento no LABHDUFBA.",
+      "translation": "Plan de trabajo de iniciación científica en curso en el LABHDUFBA."
     },
     "projects.pibic2026.tags.0": {
       "source": "PIBIC",
@@ -582,21 +618,29 @@
       "source": "LABHDUFBA",
       "translation": "LABHDUFBA"
     },
+    "projects.item-1713da39ab9d9167.title": {
+      "source": "Pesquisa sobre Misoginia e Violência de Gênero em Ambiente Digitais",
+      "translation": "Encuesta sobre misoginia y violencia de género en entornos digitales"
+    },
+    "projects.item-1713da39ab9d9167.desc": {
+      "source": " Uma parceria da SAJU e do MJSP em conjunção com o LABHDUFBA, com o objetivo de enfrentar a misoginia online através do monitoramento de conteúdo público em redes sociais. ",
+      "translation": "Una colaboración entre la SAJU y el MJSP, junto con el LABHDUFBA, con el objetivo de combatir la misoginia en línea mediante la monitorización de contenidos públicos en las redes sociales."
+    },
     "extension.caciso.title": {
       "source": "Centro Acadêmico de Ciências Sociais — CACISO/UFBA",
       "translation": "Centro Académico de Ciencias Sociales — CACISO/UFBA"
     },
     "extension.caciso.role": {
-      "source": "Integrante da gestão horizontal",
-      "translation": "Integrante de la gestión horizontal"
+      "source": "Integrante",
+      "translation": "Miembro"
     },
     "extension.caciso.period": {
       "source": "2025 — atual",
       "translation": "2025 — actualidad"
     },
     "extension.caciso.desc": {
-      "source": "Atuo na gestão horizontal do CACISO, com responsabilidades compartilhadas na coordenação de projetos de extensão, na participação em reuniões de departamento e colegiado, e na criação e gestão das redes sociais. Produzi as artes do final da gestão Manicongo e de toda a gestão Sussuarana.",
-      "translation": "Participo en la gestión horizontal del CACISO, con responsabilidades compartidas en la coordinación de proyectos de extensión, la participación en reuniones del departamento y del consejo académico, y la creación y gestión de las redes sociales. Produje las piezas gráficas del final de la gestión Manicongo y de toda la gestión Sussuarana."
+      "source": "Atuei no CACISO em 2025 na gestão Manicongo; e atuo na gestão Sussuarana com responsabilidades compartilhadas na coordenação de projetos de extensão, na participação em reuniões de departamento e colegiado, e na criação e gestão das redes sociais. ",
+      "translation": "Trabajé en el CACISO en 2025 en la gestión de Manicongo; y trabajo en la gestión de Sussuarana con responsabilidades compartidas en la coordinación de proyectos de extensión, en la participación en reuniones de departamento y del claustro, y en la creación y gestión de las redes sociales."
     },
     "extension.caciso.initiatives.cidades-pelas-margens.title": {
       "source": "Construindo Cidades pelas Margens: Etnografia Coletiva, Direito à Moradia e atividade de extensão na Bahia",
@@ -681,6 +725,34 @@
     "records.1.alt": {
       "source": "Lídia Belas e Ludmilla Gonçalves durante apresentação no congresso UFBA",
       "translation": "Lídia Belas y Ludmilla Gonçalves durante una presentación en el congreso de la UFBA"
+    },
+    "records.item-fa9b7d8edf4a2eeb.title": {
+      "source": "Apresentação do meu trabalho \"Misoginia no League Of Legends\" ",
+      "translation": "Presentación de mi trabajo «La misoginia en League of Legends»"
+    },
+    "records.item-fa9b7d8edf4a2eeb.context": {
+      "source": "Universidade Federal da Bahia",
+      "translation": "Universidad Federal de Bahía"
+    },
+    "records.item-fa9b7d8edf4a2eeb.caption": {
+      "source": "Apresentação do meu trabalho que analisa através de ferramentas digitais e dados do YouTube se a misoginia aparece no discurso de criadores de conteúdo para o LoL ",
+      "translation": "Presentación de mi trabajo, que analiza mediante herramientas digitales y datos de YouTube si la misoginia aparece en el discurso de los creadores de contenido para LoL"
+    },
+    "records.item-fa9b7d8edf4a2eeb.alt": {
+      "source": "Lídia Belas apresentando seu trabalho sobre misoginia no League of Legends na UFBA.",
+      "translation": "Lídia Belas presentando su trabajo sobre la misoginia en League of Legends en la UFBA."
+    },
+    "affiliations.item-6cb69c756f94c4d6.role": {
+      "source": "Ensino Médio e Técnico em Metalurgia ",
+      "translation": "Educación secundaria y formación profesional en metalurgia"
+    },
+    "affiliations.item-6cb69c756f94c4d6.lab": {
+      "source": "Instituto Federal de Educação, Ciência e Tecnologia da Bahia -  Campus Simões Filho",
+      "translation": "Instituto Federal de Educación, Ciencia y Tecnología de Bahía - Campus Simões Filho"
+    },
+    "affiliations.item-6cb69c756f94c4d6.period": {
+      "source": "2018-2022",
+      "translation": "2018-2022"
     },
     "affiliations.0.role": {
       "source": "Graduanda em Ciências Sociais — Antropologia",
